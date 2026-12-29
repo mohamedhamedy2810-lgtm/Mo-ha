@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>تحدي الألغاز - فردي</title>
+<style>
+  :root {
+    --bg-1: #ff9966;
+    --bg-2: #ff5e62;
+    --bg-3: #8e2de2;
+    --card: #ffffff;
+    --text: #18181b;
+    --muted: #52525b;
+    --green: #16a34a;
+    --green-2: #22c55e;
+    --red: #dc2626;
+    --gold: #f59e0b;
+    --panel: rgba(255,255,255,0.94);
+    --shadow: 0 14px 34px rgba(0,0,0,0.22);
+  }
+  body.theme-neon {
+    --bg-1: #0f172a;
+    --bg-2: #312e81;
+    --bg-3: #06b6d4;
+  }
+  body.theme-emerald {
+    --bg-1: #064e3b;
+    --bg-2: #059669;
+    --bg-3: #10b981;
+  }
+  body.theme-royal {
+    --bg-1: #1e1b4b;
+    --bg-2: #7c3aed;
+    --bg-3: #db2777;
+  }
+  body.theme-sunset {
+    --bg-1: #f59e0b;
+    --bg-2: #ea580c;
+    --bg-3: #be123c;
+  }
+  body.theme-dark {
+    --bg-1: #111827;
+    --bg-2: #1f2937;
+    --bg-3: #374151;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(160deg, var(--bg-1), var(--bg-2), var(--bg-3));
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 14px 86px;
+    position: relative;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--panel); border-radius: 18px; padding: 10px 14px;
+    box-shadow: var(--shadow); gap: 8px; margin-bottom: 12px;
+  }
+  .profile-mini { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .avatar-badge {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0; overflow: hidden; border: 2px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .avatar-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .player-name { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-sub { font-size: 12px; color: var(--muted); }
+  .stats-row { display: flex; gap: 6px; flex-shrink: 0; }
+  .pill {
+    background: #fef3c7; color: #92400e; font-weight: 800; font-size: 13px;
+    padding: 6px 10px; border-radius: 999px; border: 1px solid #fde68a;
+  }
+  .pill.streak { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  .card {
+    background: var(--panel); border-radius: 22px; padding: 18px;
+    box-shadow: var(--shadow); margin-bottom: 12px;
+  }
+  .hero-title { margin: 0 0 6px; font-size: 24px; font-weight: 900; text-align: center; }
+  .hero-desc { margin: 0 0 16px; color: var(--muted); text-align: center; font-size: 14px; }
+  .btn {
+    width: 100%; border: 0; border-radius: 16px; padding: 14px 16px;
+    font-size: 17px; font-weight: 800; cursor: pointer; transition: transform .12s ease, opacity .15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, var(--green-2), var(--green)); color: #fff; box-shadow: 0 8px 20px rgba(22,163,74,.35); }
+  .btn-secondary { background: #e4e4e7; color: #18181b; }
+  .btn-warn { background: #f59e0b; color: #fff; }
+  .btn-danger { background: #dc2626; color: #fff; }
+  .btn-sm { width: auto; padding: 8px 12px; font-size: 13px; border-radius: 12px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .chip {
+    border: 1px solid #d4d4d8; background: #fff; color: #27272a;
+    padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .chip.active { background: #18181b; color: #fff; border-color: #18181b; }
+  .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 800; color: var(--muted); }
+  .attempt-badge { background: #fee2e2; color: #991b1b; padding: 5px 10px; border-radius: 999px; }
+  .timer-wrap { display: flex; justify-content: center; margin: 8px 0 14px; }
+  .timer-ring {
+    width: 72px; height: 72px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 900; color: #fff;
+    background: conic-gradient(#16a34a var(--pct, 100%), #e4e4e7 0);
+    position: relative;
+  }
+  .timer-ring::after {
+    content: attr(data-sec);
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #18181b; display: flex; align-items: center; justify-content: center;
+  }
+  .question-box {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 2px solid #fdba74; border-radius: 20px;
+    padding: 20px 16px; text-align: center; font-size: 20px; font-weight: 900;
+    line-height: 1.5; margin-bottom: 14px;
+  }
+  .options { display: grid; gap: 10px; }
+  .opt-btn {
+    width: 100%; border: 0; border-radius: 16px; padding: 15px 16px;
+    background: linear-gradient(135deg, #22c55e, #15803d); color: #fff;
+    font-size: 18px; font-weight: 800; cursor: pointer; text-align: center;
+    box-shadow: 0 6px 0 #14532d; transition: transform .1s;
+  }
+  .opt-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #14532d; }
+  .opt-btn.wrong { background: linear-gradient(135deg, #ef4444, #991b1b); box-shadow: 0 6px 0 #7f1d1d; }
+  .opt-btn.correct { background: linear-gradient(135deg, #16a34a, #166534); box-shadow: 0 6px 0 #14532d; outline: 3px solid #facc15; }
+  .lifelines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .life-btn {
+    border: 1px solid #d4d4d8; background: #fff; border-radius: 14px;
+    padding: 9px 6px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .banner {
+    margin-top: 12px; padding: 12px; border-radius: 14px; font-weight: 800;
+    text-align: center; font-size: 15px; display: none;
+  }
+  .banner.win { display: block; background: #dcfce7; color: #166534; }
+  .banner.lose { display: block; background: #fee2e2; color: #991b1b; }
+  .shake { animation: shake .38s ease; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-6px); }
+  }
+  .store-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .store-item {
+    border: 1px solid #e4e4e7; border-radius: 16px; padding: 12px;
+    background: #fff; text-align: center;
+  }
+  .theme-preview { height: 54px; border-radius: 12px; margin-bottom: 8px; }
+  .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; }
+  .av-opt {
+    border: 2px solid #e4e4e7; border-radius: 14px; padding: 8px 4px;
+    font-size: 22px; background: #fff; cursor: pointer; text-align: center;
+  }
+  .av-opt.active { border-color: #16a34a; background: #dcfce7; }
+  .input, select, textarea {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 12px;
+    padding: 10px 12px; font-size: 14px; margin-bottom: 8px; background: #fff;
+  }
+  .q-list { max-height: 360px; overflow-y: auto; display: grid; gap: 8px; }
+  .q-item { border: 1px solid #e4e4e7; border-radius: 12px; padding: 10px; background: #fff; font-size: 13px; }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 520px; background: #ffffff;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #e4e4e7; box-shadow: 0 -8px 24px rgba(0,0,0,.12);
+    z-index: 40;
+  }
+  .nav-btn {
+    border: 0; background: transparent; padding: 10px 4px;
+    font-size: 12px; font-weight: 800; color: #52525b; cursor: pointer;
+  }
+  .nav-btn.active { color: #16a34a; background: #f0fdf4; }
+  .hidden { display: none !important; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="app">
+  <div class="topbar">
+    <div class="profile-mini">
+      <div class="avatar-badge" id="topAvatar">😎</div>
+      <div>
+        <div class="player-name" id="topName">لاعب فردي</div>
+        <div class="player-sub" id="topLevel">المستوى 1</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="pill" id="topCoins">🪙 100</div>
+      <div class="pill streak" id="topStreak">🔥 0</div>
+    </div>
+  </div>
+
+  <!-- الرئيسية -->
+  <section id="view-home" class="card">
+    <h1 class="hero-title">تحدي الألغاز الفردي</h1>
+    <p class="hero-desc">محاولة واحدة فقط — أي خطأ أو انتهاء للوقت يعني خسارة فورية، والصح يحتفل وينتقل تلقائياً.</p>
+    <div class="cats" id="homeCategories"></div>
+    <button class="btn btn-primary" id="btnStart">ابدأ التحدي الآن</button>
+    <div style="margin-top:12px; font-size:13px; color:var(--muted); text-align:center;" id="dbCountText"></div>
+  </section>
+
+  <!-- اللعب -->
+  <section id="view-play" class="card hidden">
+    <div class="quiz-meta">
+      <span id="qCounter">سؤال 1</span>
+      <span id="qCat">ألغاز ذكاء</span>
+      <span class="attempt-badge">محاولة واحدة</span>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-ring" id="timerRing" data-sec="15">--</div>
+    </div>
+    <div class="question-box" id="questionText">...</div>
+    <div class="options" id="optionsBox"></div>
+    <div class="lifelines">
+      <button class="life-btn" id="life50">✂️ حذف خيار (20)</button>
+      <button class="life-btn" id="lifeTime">⏱️ +10 ثواني (25)</button>
+      <button class="life-btn" id="lifeSkip">⏭️ تخطي (30)</button>
+    </div>
+    <div class="banner" id="feedbackBanner"></div>
+  </section>
+
+  <!-- النتيجة -->
+  <section id="view-result" class="card hidden" style="text-align:center;">
+    <h2 id="resTitle" style="margin:0 0 8px; font-size:24px;">خسرت يا مان حاول تاني</h2>
+    <p id="resSub" style="color:var(--muted); margin:0 0 14px;"></p>
+    <div id="resExplain" style="background:#f4f4f5; padding:12px; border-radius:14px; margin-bottom:16px; font-size:14px;"></div>
+    <button class="btn btn-primary" id="btnRetry">حاول تاني</button>
+  </section>
+
+  <!-- المتجر -->
+  <section id="view-store" class="card hidden">
+    <h2 style="margin:0 0 10px;">المتجر (خلفيات وصور ملف شخصي)</h2>
+    <h3 style="margin:10px 0 8px; font-size:15px;">الخلفيات</h3>
+    <div class="store-grid" id="themesGrid"></div>
+    <h3 style="margin:16px 0 8px; font-size:15px;">صور الملف الشخصي (أفاتارات)</h3>
+    <div class="avatar-grid" id="avatarsGrid"></div>
+    <h3 style="margin:16px 0 8px; font-size:15px;">رفع صورة من هاتفك</h3>
+    <input type="file" accept="image/*" id="customPhotoInput" class="input" />
+  </section>
+
+  <!-- خانة بيانات الأسئلة -->
+  <section id="view-data" class="card hidden">
+    <h2 style="margin:0 0 8px;">خانة بيانات الأسئلة (200 سؤال مدمج)</h2>
+    <input class="input" id="searchQ" placeholder="ابحث في الأسئلة..." />
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <button class="btn btn-secondary btn-sm" id="btnExportJson">تصدير JSON</button>
+      <button class="btn btn-secondary btn-sm" id="btnExportCsv">تصدير CSV</button>
+      <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+        استيراد JSON <input type="file" accept=".json" id="importJsonInput" hidden />
+      </label>
+      <button class="btn btn-danger btn-sm" id="btnResetDb">استعادة 200 سؤال</button>
+    </div>
+    <details style="margin-bottom:12px;">
+      <summary style="font-weight:800; cursor:pointer; margin-bottom:8px;">+ إضافة سؤال جديد</summary>
+      <input class="input" id="newCat" placeholder="التصنيف (مثال: ألغاز ذكاء)" />
+      <input class="input" id="newQ" placeholder="نص السؤال" />
+      <input class="input" id="newO1" placeholder="الخيار 1" />
+      <input class="input" id="newO2" placeholder="الخيار 2" />
+      <input class="input" id="newO3" placeholder="الخيار 3" />
+      <input class="input" id="newAns" placeholder="الإجابة الصحيحة (مطابقة لأحد الخيارات)" />
+      <input class="input" id="newExp" placeholder="شرح مختصر (اختياري)" />
+      <button class="btn btn-primary" id="btnAddQ">حفظ السؤال</button>
+    </details>
+    <div class="q-list" id="qList"></div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section id="view-settings" class="card hidden">
+    <h2 style="margin:0 0 10px;">الإعدادات والملف الشخصي الفردي</h2>
+    <label style="font-size:13px; font-weight:700;">اسم اللاعب</label>
+    <input class="input" id="inputName" placeholder="اكتب اسمك" />
+    <label style="font-size:13px; font-weight:700;">وقت السؤال (بالثواني)</label>
+    <input class="input" type="number" id="inputTime" min="5" max="60" value="15" />
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button class="btn btn-primary" id="btnSaveSettings">حفظ الإعدادات</button>
+      <button class="btn btn-warn" id="btnTestSound">اختبار الصوت والنطق</button>
+    </div>
+    <div id="soundStatus" style="font-size:13px; color:var(--muted);"></div>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="home">الرئيسية</button>
+  <button class="nav-btn" data-tab="store">المتجر</button>
+  <button class="nav-btn" data-tab="data">الأسئلة</button>
+  <button class="nav-btn" data-tab="settings">الإعدادات</button>
+</nav>
+
+<script>
+const STORAGE_KEY = "quiz_solo_state_v1";
+const DB_KEY = "quiz_solo_db_v1";
+
+const THEMES = [
+  { id: "default", name: "تيك توك", price: 0, grad: "linear-gradient(135deg,#ff9966,#8e2de2)" },
+  { id: "neon", name: "نيون ليلي", price: 80, grad: "linear-gradient(135deg,#0f172a,#06b6d4)" },
+  { id: "emerald", name: "زمردي", price: 100, grad: "linear-gradient(135deg,#064e3b,#10b981)" },
+  { id: "royal", name: "ملكي", price: 140, grad: "linear-gradient(135deg,#1e1b4b,#db2777)" },
+  { id: "sunset", name: "غروب", price: 180, grad: "linear-gradient(135deg,#f59e0b,#be123c)" },
+  { id: "dark", name: "داكن", price: 220, grad: "linear-gradient(135deg,#111827,#374151)" }
+];
+
+const AVATARS = [
+  { icon: "😎", price: 0 }, { icon: "🧠", price: 0 }, { icon: "🦁", price: 40 },
+  { icon: "🦊", price: 40 }, { icon: "🤖", price: 60 }, { icon: "👑", price: 90 },
+  { icon: "🔥", price: 70 }, { icon: "🐉", price: 120 }, { icon: "🎯", price: 50 },
+  { icon: "⚡", price: 60 }, { icon: "🦉", price: 80 }, { icon: "🚀", price: 100 },
+  { icon: "🐯", price: 90 }, { icon: "🏆", price: 150 }
+];
+
+const SEED_TEMPLATES = [
+  { cat: "ألغاز ذكاء", q: "رجل عنده 4 بنات ولكل بنت أخ واحد، كم عدد أبناء الرجل؟", opts: ["5", "8", "6"], ans: "5", exp: "الأخ الواحد مشترك بين البنات الأربع." },
+  { cat: "ألغاز ذكاء", q: "ما الشيء الذي يمشي بلا رجلين ويبكي بلا عينين؟", opts: ["السحاب", "النهر", "الريح"], ans: "السحاب", exp: "السحاب يمطر دون عيون." },
+  { cat: "رياضيات", q: "ناتج 12 × 8 يساوي؟", opts: ["96", "86", "108"], ans: "96", exp: "12 × 8 = 96." },
+  { cat: "جغرافيا", q: "ما هي عاصمة المملكة العربية السعودية؟", opts: ["الرياض", "جدة", "الدمام"], ans: "الرياض", exp: "الرياض هي العاصمة." },
+  { cat: "تاريخ", q: "في أي قارة تقع مصر؟", opts: ["أفريقيا", "آسيا", "أوروبا"], ans: "أفريقيا", exp: "تقع مصر في شمال شرق أفريقيا." },
+  { cat: "علوم", q: "ما الكوكب الأقرب إلى الشمس؟", opts: ["عطارد", "الزهرة", "المريخ"], ans: "عطارد", exp: "عطارد أقرب كوكب للشمس." },
+  { cat: "ثقافة إسلامية", q: "كم عدد سور القرآن الكريم؟", opts: ["114", "112", "120"], ans: "114", exp: "القرآن الكريم 114 سورة." },
+  { cat: "رياضة", q: "كم عدد لاعبي فريق كرة القدم في الملعب؟", opts: ["11", "10", "9"], ans: "11", exp: "11 لاعباً لكل فريق." }
+];
+
+function build200Questions() {
+  const list = [];
+  for (let i = 1; i <= 200; i++) {
+    const base = SEED_TEMPLATES[(i - 1) % SEED_TEMPLATES.length];
+    const isBase = i <= SEED_TEMPLATES.length;
+    if (isBase) {
+      list.push({ id: i, category: base.cat, question_text: base.q, options: base.opts, correct_answer: base.ans, explanation: base.exp, time_limit: 15 });
+    } else if (base.cat === "رياضيات") {
+      const a = (i % 15) + 3;
+      const b = (i % 9) + 2;
+      const ans = String(a * b);
+      const opts = shuffle([ans, String(a * b + 2), String(Math.max(1, a * b - 3))]);
+      list.push({ id: i, category: "رياضيات", question_text: `ما ناتج ضرب ${a} × ${b}؟`, options: opts, correct_answer: ans, explanation: `${a} × ${b} = ${ans}`, time_limit: 15 });
+    } else {
+      list.push({ id: i, category: base.cat, question_text: `${base.q} (تحدي #${i})`, options: base.opts, correct_answer: base.ans, explanation: base.exp, time_limit: 15 });
+    }
+  }
+  return list;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  name: "لاعب فردي",
+  avatar: "😎",
+  customPhoto: "",
+  theme: "default",
+  ownedThemes: ["default"],
+  ownedAvatars: ["😎", "🧠"],
+  coins: 100,
+  streak: 0,
+  bestStreak: 0,
+  xp: 0,
+  timeLimit: 15
+};
+
+let db = JSON.parse(localStorage.getItem(DB_KEY) || "null");
+if (!Array.isArray(db) || db.length === 0) {
+  db = build200Questions();
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+let audioCtx = null;
+let audioUnlocked = false;
+let currentCat = "الكل";
+let currentQ = null;
+let askedIds = new Set();
+let timerId = null;
+let remainingSec = 15;
+let locked = false;
+
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function saveDb() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+function unlockAudioOnce() {
+  try {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    audioUnlocked = true;
+  } catch (e) {}
+}
+document.addEventListener("pointerdown", unlockAudioOnce, { passive: true });
+
+function playTone(type) {
+  try {
+    unlockAudioOnce();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const notes = type === "win" ? [523.25, 659.25, 783.99, 1046.5] : [311.13, 233.08, 174.61];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type === "win" ? "triangle" : "sawtooth";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+      gain.gain.setValueAtTime(0.14, now + idx * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.24);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.11); osc.stop(now + idx * 0.11 + 0.25);
+    });
+  } catch (e) {}
+}
+
+function speakArabic(text) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ar-EG";
+    u.rate = 1.02;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const ar = voices.find(v => /ar/i.test(v.lang));
+    if (ar) u.voice = ar;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function spawnConfetti() {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({ length: 65 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 120,
+    w: 6 + Math.random() * 6,
+    h: 10 + Math.random() * 8,
+    vy: 3 + Math.random() * 4,
+    vx: (Math.random() - 0.5) * 3,
+    color: ["#22c55e", "#f59e0b", "#3b82f6", "#ec4899", "#a855f7"][Math.floor(Math.random() * 5)]
+  }));
+  let frames = 0;
+  function tick() {
+    frames++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+    });
+    if (frames < 95) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  tick();
+}
+
+function applyTheme() {
+  document.body.className = state.theme === "default" ? "" : `theme-${state.theme}`;
+  const avEl = document.getElementById("topAvatar");
+  if (state.customPhoto) {
+    avEl.innerHTML = `<img src="${state.customPhoto}" alt="avatar" />`;
+  } else {
+    avEl.textContent = state.avatar || "😎";
+  }
+  document.getElementById("topName").textContent = state.name || "لاعب فردي";
+  const level = Math.floor(state.xp / 100) + 1;
+  document.getElementById("topLevel").textContent = `المستوى ${level}`;
+  document.getElementById("topCoins").textContent = `🪙 ${state.coins}`;
+  document.getElementById("topStreak").textContent = `🔥 ${state.streak}`;
+  document.getElementById("dbCountText").textContent = `إجمالي الأسئلة المتاحة: ${db.length} سؤال`;
+}
+
+function switchTab(tab) {
+  ["home", "play", "result", "store", "data", "settings"].forEach(id => {
+    document.getElementById(`view-${id}`).classList.toggle("hidden", id !== tab);
+  });
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  if (tab === "store") renderStore();
+  if (tab === "data") renderDbList();
+  if (tab === "settings") {
+    document.getElementById("inputName").value = state.name;
+    document.getElementById("inputTime").value = state.timeLimit;
+  }
+}
+
+function renderCategories() {
+  const cats = ["الكل", ...Array.from(new Set(db.map(x => x.category)))];
+  const box = document.getElementById("homeCategories");
+  box.innerHTML = "";
+  cats.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = `chip ${currentCat === c ? "active" : ""}`;
+    btn.textContent = c;
+    btn.onclick = () => { currentCat = c; renderCategories(); };
+    box.appendChild(btn);
+  });
+}
+
+function pickQuestion() {
+  const pool = currentCat === "الكل" ? db : db.filter(x => x.category === currentCat);
+  let avail = pool.filter(x => !askedIds.has(x.id));
+  if (avail.length === 0) { askedIds.clear(); avail = pool.length ? pool : db; }
+  return avail[Math.floor(Math.random() * avail.length)];
+}
+
+function startGame() {
+  unlockAudioOnce();
+  state.streak = 0;
+  askedIds.clear();
+  saveState();
+  applyTheme();
+  switchTab("play");
+  nextQuestion();
+}
+
+function nextQuestion() {
+  clearInterval(timerId);
+  locked = false;
+  currentQ = pickQuestion();
+  askedIds.add(currentQ.id);
+  document.getElementById("feedbackBanner").className = "banner";
+  document.getElementById("feedbackBanner").textContent = "";
+  document.getElementById("qCounter").textContent = `سؤال #${currentQ.id}`;
+  document.getElementById("qCat").textContent = currentQ.category;
+  document.getElementById("questionText").textContent = currentQ.question_text;
+
+  const box = document.getElementById("optionsBox");
+  box.innerHTML = "";
+  shuffle(currentQ.options).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = opt;
+    btn.onclick = () => handleAnswer(opt, btn);
+    box.appendChild(btn);
+  });
+
+  remainingSec = Number(currentQ.time_limit || state.timeLimit || 15);
+  updateTimerUi(remainingSec, remainingSec);
+  const total = remainingSec;
+  timerId = setInterval(() => {
+    remainingSec--;
+    updateTimerUi(remainingSec, total);
+    if (remainingSec <= 0) {
+      clearInterval(timerId);
+      failGame("انتهى الوقت!");
+    }
+  }, 1000);
+}
+
+function updateTimerUi(sec, total) {
+  const ring = document.getElementById("timerRing");
+  ring.dataset.sec = Math.max(0, sec);
+  const pct = Math.max(0, (sec / Math.max(1, total)) * 100);
+  ring.style.setProperty("--pct", `${pct}%`);
+}
+
+function handleAnswer(chosen, btn) {
+  if (locked) return;
+  locked = true;
+  clearInterval(timerId);
+
+  if (chosen === currentQ.correct_answer) {
+    btn.classList.add("correct");
+    state.streak++;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    state.coins += 15;
+    state.xp += 25;
+    saveState();
+    applyTheme();
+    playTone("win");
+    spawnConfetti();
+    speakArabic("مبروك يا برو");
+    const banner = document.getElementById("feedbackBanner");
+    banner.className = "banner win";
+    banner.textContent = "مبروك يا برو! (+15 عملة) جاري الانتقال للسؤال التالي...";
+    setTimeout(() => {
+      if (!document.getElementById("view-play").classList.contains("hidden")) {
+        nextQuestion();
+      }
+    }, 2200);
+  } else {
+    btn.classList.add("wrong");
+    failGame("إجابة خاطئة!");
+  }
+}
+
+function failGame(reason) {
+  locked = true;
+  clearInterval(timerId);
+  const card = document.getElementById("view-play");
+  card.classList.remove("shake");
+  void card.offsetWidth;
+  card.classList.add("shake");
+  playTone("lose");
+  speakArabic("خسرت يا مان حاول تاني");
+
+  const banner = document.getElementById("feedbackBanner");
+  banner.className = "banner lose";
+  banner.textContent = "خسرت يا مان حاول تاني";
+
+  setTimeout(() => {
+    document.getElementById("resTitle").textContent = "خسرت يا مان حاول تاني";
+    document.getElementById("resSub").textContent = `${reason} — سلسلة إجاباتك المتتالية: ${state.streak}`;
+    document.getElementById("resExplain").textContent = `الإجابة الصحيحة: ${currentQ.correct_answer}${currentQ.explanation ? " — " + currentQ.explanation : ""}`;
+    switchTab("result");
+  }, 1100);
+}
+
+document.getElementById("life50").onclick = () => {
+  if (locked || state.coins < 20) return;
+  state.coins -= 20; saveState(); applyTheme();
+  const btns = Array.from(document.querySelectorAll(".opt-btn"));
+  const wrongBtn = btns.find(b => b.textContent !== currentQ.correct_answer);
+  if (wrongBtn) wrongBtn.style.visibility = "hidden";
+};
+document.getElementById("lifeTime").onclick = () => {
+  if (locked || state.coins < 25) return;
+  state.coins -= 25; saveState(); applyTheme();
+  remainingSec += 10;
+  updateTimerUi(remainingSec, remainingSec);
+};
+document.getElementById("lifeSkip").onclick = () => {
+  if (locked || state.coins < 30) return;
+  state.coins -= 30; saveState(); applyTheme();
+  nextQuestion();
+};
+
+function renderStore() {
+  const tg = document.getElementById("themesGrid");
+  tg.innerHTML = "";
+  THEMES.forEach(t => {
+    const owned = state.ownedThemes.includes(t.id);
+    const active = state.theme === t.id;
+    const div = document.createElement("div");
+    div.className = "store-item";
+    div.innerHTML = `
+      <div class="theme-preview" style="background:${t.grad}"></div>
+      <div style="font-weight:800; margin-bottom:6px;">${t.name}</div>
+      <button class="btn ${active ? "btn-secondary" : "btn-primary"} btn-sm" style="width:100%">
+        ${active ? "مفعّلة" : owned ? "تفعيل" : `شراء (${t.price})`}
+      </button>
+    `;
+    div.querySelector("button").onclick = () => {
+      if (owned) { state.theme = t.id; saveState(); applyTheme(); renderStore(); }
+      else if (state.coins >= t.price) {
+        state.coins -= t.price; state.ownedThemes.push(t.id); state.theme = t.id;
+        saveState(); applyTheme(); renderStore();
+      }
+    };
+    tg.appendChild(div);
+  });
+
+  const ag = document.getElementById("avatarsGrid");
+  ag.innerHTML = "";
+  AVATARS.forEach(a => {
+    const owned = state.ownedAvatars.includes(a.icon);
+    const active = !state.customPhoto && state.avatar === a.icon;
+    const btn = document.createElement("button");
+    btn.className = `av-opt ${active ? "active" : ""}`;
+    btn.innerHTML = `${a.icon}<div style="font-size:10px; font-weight:700;">${owned ? "✓" : a.price}</div>`;
+    btn.onclick = () => {
+      if (owned) { state.customPhoto = ""; state.avatar = a.icon; saveState(); applyTheme(); renderStore(); }
+      else if (state.coins >= a.price) {
+        state.coins -= a.price; state.ownedAvatars.push(a.icon); state.customPhoto = ""; state.avatar = a.icon;
+        saveState(); applyTheme(); renderStore();
+      }
+    };
+    ag.appendChild(btn);
+  });
+}
+
+document.getElementById("customPhotoInput").onchange = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { state.customPhoto = String(reader.result); saveState(); applyTheme(); renderStore(); };
+  reader.readAsDataURL(file);
+};
+
+function renderDbList() {
+  const q = (document.getElementById("searchQ").value || "").trim().toLowerCase();
+  const list = document.getElementById("qList");
+  const rows = db.filter(x => !q || x.question_text.toLowerCase().includes(q) || x.category.toLowerCase().includes(q)).slice(0, 50);
+  list.innerHTML = rows.map(x => `
+    <div class="q-item">
+      <div><strong>#${x.id} [${x.category}]:</strong> ${x.question_text}</div>
+      <div style="color:#16a34a; font-weight:700; margin-top:4px;">الإجابة: ${x.correct_answer}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("searchQ").oninput = renderDbList;
+document.getElementById("btnAddQ").onclick = () => {
+  const cat = document.getElementById("newCat").value.trim() || "عام";
+  const qText = document.getElementById("newQ").value.trim();
+  const o1 = document.getElementById("newO1").value.trim();
+  const o2 = document.getElementById("newO2").value.trim();
+  const o3 = document.getElementById("newO3").value.trim();
+  const ans = document.getElementById("newAns").value.trim();
+  const exp = document.getElementById("newExp").value.trim();
+  if (!qText || !o1 || !o2 || !ans) return;
+  const nextId = db.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+  db.unshift({ id: nextId, category: cat, question_text: qText, options: [o1, o2, o3 || ans], correct_answer: ans, explanation: exp, time_limit: state.timeLimit });
+  saveDb(); renderCategories(); renderDbList(); applyTheme();
+  document.getElementById("newQ").value = "";
+};
+
+function downloadFile(name, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+}
+document.getElementById("btnExportJson").onclick = () => downloadFile("questions.json", JSON.stringify(db, null, 2), "application/json");
+document.getElementById("btnExportCsv").onclick = () => {
+  const header = "id,category,question_text,option_1,option_2,option_3,correct_answer,explanation
+";
+  const rows = db.map(x => [x.id, x.category, x.question_text, x.options[0]||"", x.options[1]||"", x.options[2]||"", x.correct_answer, x.explanation||""].map(v => `"${String(v).replace(/"/g,'""')}"`).join(","));
+  downloadFile("questions.csv", header + rows.join("
+"), "text/csv;charset=utf-8");
+};
+document.getElementById("importJsonInput").onchange = (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const parsed = JSON.parse(String(r.result));
+      if (Array.isArray(parsed) && parsed.length) { db = parsed; saveDb(); renderCategories(); renderDbList(); applyTheme(); }
+    } catch (err) {}
+  };
+  r.readAsText(f);
+};
+document.getElementById("btnResetDb").onclick = () => { db = build200Questions(); saveDb(); renderCategories(); renderDbList(); applyTheme(); };
+
+document.getElementById("btnSaveSettings").onclick = () => {
+  state.name = document.getElementById("inputName").value.trim() || "لاعب فردي";
+  state.timeLimit = Math.max(5, Math.min(60, Number(document.getElementById("inputTime").value) || 15));
+  saveState(); applyTheme();
+  document.getElementById("soundStatus").textContent = "تم حفظ الإعدادات.";
+};
+document.getElementById("btnTestSound").onclick = () => {
+  playTone("win");
+  speakArabic("مبروك يا برو");
+  document.getElementById("soundStatus").textContent = "تم تشغيل اختبار الصوت والنطق العربي.";
+};
+
+document.getElementById("btnStart").onclick = startGame;
+document.getElementById("btnRetry").onclick = startGame;
+document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+applyTheme();
+renderCategories();
+</script>
+</body>
+</html>
