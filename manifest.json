@@ -1,0 +1,16 @@
+{
+  "name": "Mo-ha",
+  "short_name": "Mo-ha",
+  "description": "My Android application",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/512x512.png?text=Mo-ha",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
