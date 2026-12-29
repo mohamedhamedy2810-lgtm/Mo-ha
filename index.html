@@ -730,11 +730,9 @@ function downloadFile(name, content, mime) {
 }
 document.getElementById("btnExportJson").onclick = () => downloadFile("questions.json", JSON.stringify(db, null, 2), "application/json");
 document.getElementById("btnExportCsv").onclick = () => {
-  const header = "id,category,question_text,option_1,option_2,option_3,correct_answer,explanation
-";
+  const header = "id,category,question_text,option_1,option_2,option_3,correct_answer,explanation\n";
   const rows = db.map(x => [x.id, x.category, x.question_text, x.options[0]||"", x.options[1]||"", x.options[2]||"", x.correct_answer, x.explanation||""].map(v => `"${String(v).replace(/"/g,'""')}"`).join(","));
-  downloadFile("questions.csv", header + rows.join("
-"), "text/csv;charset=utf-8");
+  downloadFile("questions.csv", header + rows.join("\n"), "text/csv;charset=utf-8");
 };
 document.getElementById("importJsonInput").onchange = (e) => {
   const f = e.target.files && e.target.files[0];
