@@ -186,7 +186,8 @@
     font-size: 12px; font-weight: 800; color: #52525b; cursor: pointer;
   }
   .nav-btn.active { color: #16a34a; background: #f0fdf4; }
-  .hidden { display: none !important; }
+  .hidden { display: none !important; }if (tab === "data" && !isAdmin) return;
+
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
 </style>
 </head>
@@ -209,8 +210,8 @@
 
   <!-- الرئيسية -->
   <section id="view-home" class="card">
-    <h1 class="hero-title">تحدي الألغاز الفردي</h1>
-    <p class="hero-desc">محاولة واحدة فقط — أي خطأ أو انتهاء للوقت يعني خسارة فورية، والصح يحتفل وينتقل تلقائياً.</p>
+    <h1 class="hero-title">العب الان</h1>
+    <p class="hero-desc">مرحبا😎.</p>
     <div class="cats" id="homeCategories"></div>
     <button class="btn btn-primary" id="btnStart">ابدأ التحدي الآن</button>
     <div style="margin-top:12px; font-size:13px; color:var(--muted); text-align:center;" id="dbCountText"></div>
@@ -349,7 +350,8 @@ function build200Questions() {
       const opts = shuffle([ans, String(a * b + 2), String(Math.max(1, a * b - 3))]);
       list.push({ id: i, category: "رياضيات", question_text: `ما ناتج ضرب ${a} × ${b}؟`, options: opts, correct_answer: ans, explanation: `${a} × ${b} = ${ans}`, time_limit: 15 });
     } else {
-      list.push({ id: i, category: base.cat, question_text: `${base.q} (تحدي #${i})`, options: base.opts, correct_answer: base.ans, explanation: base.exp, time_limit: 15 });
+      list.push({ id: i, category: base.cat, question_text: base.q, options: base.opts, correct_answer: base.ans, explanation: base.exp, time_limit: 15 });
+
     }
   }
   return list;
