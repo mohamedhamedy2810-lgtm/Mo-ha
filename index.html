@@ -186,7 +186,7 @@
     font-size: 12px; font-weight: 800; color: #52525b; cursor: pointer;
   }
   .nav-btn.active { color: #16a34a; background: #f0fdf4; }
-  .hidden { display: none !important; }if (tab === "data" && !isAdmin) return;
+  .hidden { display: none !important; }
 
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
 </style>
@@ -260,6 +260,7 @@
   <section id="view-data" class="card hidden">
     <h2 style="margin:0 0 8px;">خانة بيانات الأسئلة (200 سؤال مدمج)</h2>
     <input class="input" id="searchQ" placeholder="ابحث في الأسئلة..." />
+<div id="adminControls" class="hidden">
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
       <button class="btn btn-secondary btn-sm" id="btnExportJson">تصدير JSON</button>
       <button class="btn btn-secondary btn-sm" id="btnExportCsv">تصدير CSV</button>
@@ -300,7 +301,7 @@
 <nav class="bottom-nav">
   <button class="nav-btn active" data-tab="home">الرئيسية</button>
   <button class="nav-btn" data-tab="store">المتجر</button>
-  <button class="nav-btn" data-tab="data">الأسئلة</button>
+    <button class="nav-btn hidden" id="navDataBtn" data-tab="data">الأسئلة</button>
   <button class="nav-btn" data-tab="settings">الإعدادات</button>
 </nav>
 
