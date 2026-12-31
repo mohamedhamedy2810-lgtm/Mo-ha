@@ -1,0 +1,9 @@
+# Android build outputs & temporary signing keys
+android/build/
+android/out/
+android/app/src/main/assets/
+android/.gradle/
+android/local.properties
+*.keystore
+*.jks
+*.apk

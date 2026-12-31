@@ -2,773 +2,2780 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
-  <link rel="manifest" href="./manifest.json">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="description" content="تحدي الألغاز الفردي - لعبة ألغاز ومعلومات عربية سريعة وسلسة مع مؤقت ذكي، متجر خلفيات وأفاتارات، ونطق عربي." />
+<meta name="theme-color" content="#ff5e62" id="metaThemeColor" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icon-512.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" />
 <title>تحدي الألغاز - فردي</title>
 <style>
   :root {
     --bg-1: #ff9966;
     --bg-2: #ff5e62;
     --bg-3: #8e2de2;
-    --card: #ffffff;
+    --surface: rgba(255, 255, 255, 0.96);
+    --surface-solid: #ffffff;
+    --surface-soft: #f4f4f5;
+    --border: rgba(24, 24, 27, 0.08);
     --text: #18181b;
     --muted: #52525b;
     --green: #16a34a;
     --green-2: #22c55e;
+    --green-dark: #14532d;
     --red: #dc2626;
+    --red-dark: #7f1d1d;
     --gold: #f59e0b;
-    --panel: rgba(255,255,255,0.94);
-    --shadow: 0 14px 34px rgba(0,0,0,0.22);
+    --q-bg-1: #fff7ed;
+    --q-bg-2: #ffedd5;
+    --q-border: #fdba74;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.1);
+    --nav-bg: rgba(255, 255, 255, 0.96);
+    --nav-text: #52525b;
+    --nav-active-bg: #ecfdf5;
+    --nav-active-text: #15803d;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   }
+
   body.theme-neon {
-    --bg-1: #0f172a;
-    --bg-2: #312e81;
-    --bg-3: #06b6d4;
+    --bg-1: #0b1220;
+    --bg-2: #12344d;
+    --bg-3: #0891b2;
+    --surface: rgba(15, 23, 42, 0.93);
+    --surface-solid: #0f172a;
+    --surface-soft: rgba(30, 41, 59, 0.92);
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --q-bg-1: #16243a;
+    --q-bg-2: #0f1d30;
+    --q-border: rgba(34, 211, 238, 0.35);
+    --nav-bg: rgba(15, 23, 42, 0.96);
+    --nav-text: #94a3b8;
+    --nav-active-bg: rgba(6, 182, 212, 0.16);
+    --nav-active-text: #67e8f9;
   }
+
   body.theme-emerald {
     --bg-1: #064e3b;
-    --bg-2: #059669;
+    --bg-2: #047857;
     --bg-3: #10b981;
   }
+
   body.theme-royal {
     --bg-1: #1e1b4b;
-    --bg-2: #7c3aed;
+    --bg-2: #6d28d9;
     --bg-3: #db2777;
   }
+
   body.theme-sunset {
     --bg-1: #f59e0b;
     --bg-2: #ea580c;
     --bg-3: #be123c;
   }
+
   body.theme-dark {
-    --bg-1: #111827;
-    --bg-2: #1f2937;
-    --bg-3: #374151;
+    --bg-1: #0f141c;
+    --bg-2: #1b2430;
+    --bg-3: #2a3441;
+    --surface: rgba(24, 30, 40, 0.95);
+    --surface-solid: #181e28;
+    --surface-soft: #232c3a;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --q-bg-1: #232c3a;
+    --q-bg-2: #1c2430;
+    --q-border: rgba(255, 255, 255, 0.14);
+    --nav-bg: rgba(20, 26, 35, 0.96);
+    --nav-text: #a1a1aa;
+    --nav-active-bg: rgba(34, 197, 94, 0.16);
+    --nav-active-text: #4ade80;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0; min-height: 100vh;
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-    background: linear-gradient(160deg, var(--bg-1), var(--bg-2), var(--bg-3));
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(155deg, var(--bg-1), var(--bg-2) 52%, var(--bg-3));
+    background-attachment: fixed;
     color: var(--text);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: color 0.25s var(--ease-smooth);
   }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  button {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 3px solid rgba(34, 197, 94, 0.55);
+    outline-offset: 2px;
+  }
+
   .app {
     max-width: 520px;
     margin: 0 auto;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    padding: 14px 14px 86px;
+    padding: max(12px, env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom));
     position: relative;
+    z-index: 1;
   }
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    background: var(--panel); border-radius: 18px; padding: 10px 14px;
-    box-shadow: var(--shadow); gap: 8px; margin-bottom: 12px;
-  }
-  .profile-mini { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .avatar-badge {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 24px; flex-shrink: 0; overflow: hidden; border: 2px solid #fff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  }
-  .avatar-badge img { width: 100%; height: 100%; object-fit: cover; }
-  .player-name { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .player-sub { font-size: 12px; color: var(--muted); }
-  .stats-row { display: flex; gap: 6px; flex-shrink: 0; }
-  .pill {
-    background: #fef3c7; color: #92400e; font-weight: 800; font-size: 13px;
-    padding: 6px 10px; border-radius: 999px; border: 1px solid #fde68a;
-  }
-  .pill.streak { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
-  .card {
-    background: var(--panel); border-radius: 22px; padding: 18px;
-    box-shadow: var(--shadow); margin-bottom: 12px;
-  }
-  .hero-title { margin: 0 0 6px; font-size: 24px; font-weight: 900; text-align: center; }
-  .hero-desc { margin: 0 0 16px; color: var(--muted); text-align: center; font-size: 14px; }
-  .btn {
-    width: 100%; border: 0; border-radius: 16px; padding: 14px 16px;
-    font-size: 17px; font-weight: 800; cursor: pointer; transition: transform .12s ease, opacity .15s;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn-primary { background: linear-gradient(135deg, var(--green-2), var(--green)); color: #fff; box-shadow: 0 8px 20px rgba(22,163,74,.35); }
-  .btn-secondary { background: #e4e4e7; color: #18181b; }
-  .btn-warn { background: #f59e0b; color: #fff; }
-  .btn-danger { background: #dc2626; color: #fff; }
-  .btn-sm { width: auto; padding: 8px 12px; font-size: 13px; border-radius: 12px; }
-  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
-  .chip {
-    border: 1px solid #d4d4d8; background: #fff; color: #27272a;
-    padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
-  }
-  .chip.active { background: #18181b; color: #fff; border-color: #18181b; }
-  .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 800; color: var(--muted); }
-  .attempt-badge { background: #fee2e2; color: #991b1b; padding: 5px 10px; border-radius: 999px; }
-  .timer-wrap { display: flex; justify-content: center; margin: 8px 0 14px; }
-  .timer-ring {
-    width: 72px; height: 72px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 24px; font-weight: 900; color: #fff;
-    background: conic-gradient(#16a34a var(--pct, 100%), #e4e4e7 0);
-    position: relative;
-  }
-  .timer-ring::after {
-    content: attr(data-sec);
-    width: 56px; height: 56px; border-radius: 50%;
-    background: #18181b; display: flex; align-items: center; justify-content: center;
-  }
-  .question-box {
-    background: linear-gradient(135deg, #fff7ed, #ffedd5);
-    border: 2px solid #fdba74; border-radius: 20px;
-    padding: 20px 16px; text-align: center; font-size: 20px; font-weight: 900;
-    line-height: 1.5; margin-bottom: 14px;
-  }
-  .options { display: grid; gap: 10px; }
-  .opt-btn {
-    width: 100%; border: 0; border-radius: 16px; padding: 15px 16px;
-    background: linear-gradient(135deg, #22c55e, #15803d); color: #fff;
-    font-size: 18px; font-weight: 800; cursor: pointer; text-align: center;
-    box-shadow: 0 6px 0 #14532d; transition: transform .1s;
-  }
-  .opt-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #14532d; }
-  .opt-btn.wrong { background: linear-gradient(135deg, #ef4444, #991b1b); box-shadow: 0 6px 0 #7f1d1d; }
-  .opt-btn.correct { background: linear-gradient(135deg, #16a34a, #166534); box-shadow: 0 6px 0 #14532d; outline: 3px solid #facc15; }
-  .lifelines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  .life-btn {
-    border: 1px solid #d4d4d8; background: #fff; border-radius: 14px;
-    padding: 9px 6px; font-size: 12px; font-weight: 800; cursor: pointer;
-  }
-  .banner {
-    margin-top: 12px; padding: 12px; border-radius: 14px; font-weight: 800;
-    text-align: center; font-size: 15px; display: none;
-  }
-  .banner.win { display: block; background: #dcfce7; color: #166534; }
-  .banner.lose { display: block; background: #fee2e2; color: #991b1b; }
-  .shake { animation: shake .38s ease; }
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-8px); }
-    50% { transform: translateX(8px); }
-    75% { transform: translateX(-6px); }
-  }
-  .store-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .store-item {
-    border: 1px solid #e4e4e7; border-radius: 16px; padding: 12px;
-    background: #fff; text-align: center;
-  }
-  .theme-preview { height: 54px; border-radius: 12px; margin-bottom: 8px; }
-  .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; }
-  .av-opt {
-    border: 2px solid #e4e4e7; border-radius: 14px; padding: 8px 4px;
-    font-size: 22px; background: #fff; cursor: pointer; text-align: center;
-  }
-  .av-opt.active { border-color: #16a34a; background: #dcfce7; }
-  .input, select, textarea {
-    width: 100%; border: 1px solid #cbd5e1; border-radius: 12px;
-    padding: 10px 12px; font-size: 14px; margin-bottom: 8px; background: #fff;
-  }
-  .q-list { max-height: 360px; overflow-y: auto; display: grid; gap: 8px; }
-  .q-item { border: 1px solid #e4e4e7; border-radius: 12px; padding: 10px; background: #fff; font-size: 13px; }
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 520px; background: #ffffff;
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid #e4e4e7; box-shadow: 0 -8px 24px rgba(0,0,0,.12);
-    z-index: 40;
-  }
-  .nav-btn {
-    border: 0; background: transparent; padding: 10px 4px;
-    font-size: 12px; font-weight: 800; color: #52525b; cursor: pointer;
-  }
-  .nav-btn.active { color: #16a34a; background: #f0fdf4; }
-  .hidden { display: none !important; }
 
-  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+  /* Subtle ambient glow layer (GPU-only, zero repaint) */
+  .bg-orb {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.22), transparent 42%),
+      radial-gradient(circle at 86% 84%, rgba(255, 255, 255, 0.14), transparent 40%);
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 10px 13px;
+    box-shadow: var(--shadow);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .profile-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .avatar-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .avatar-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .player-name {
+    font-weight: 900;
+    font-size: 15px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .level-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .player-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .xp-track {
+    flex: 1;
+    max-width: 82px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.22);
+    overflow: hidden;
+  }
+
+  .xp-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #22c55e, #facc15);
+    transform-origin: right center;
+    transition: width 0.45s var(--ease-spring);
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .pill {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #fde68a;
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: transform 0.2s var(--ease-spring);
+  }
+
+  .pill.streak {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+  }
+
+  .pill.pop {
+    animation: statPop 0.36s var(--ease-spring);
+  }
+
+  @keyframes statPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+
+  /* Main view cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    will-change: transform, opacity;
+  }
+
+  .view-enter {
+    animation: viewEnter 0.28s var(--ease-spring) both;
+  }
+
+  @keyframes viewEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.988);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .hero-header {
+    text-align: center;
+    padding: 4px 0 6px;
+  }
+
+  .hero-title {
+    margin: 0 0 4px;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .hero-desc {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mini-stat {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+
+  .mini-stat-val {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .mini-stat-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin: 2px 0 8px;
+  }
+
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 16px;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .chip:active {
+    transform: scale(0.95);
+  }
+
+  .chip.active {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #16a34a;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+  }
+
+  .db-count {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    padding: 13px 16px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.14s var(--ease-spring), opacity 0.18s ease, filter 0.18s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.03);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green-2), var(--green));
+    color: #ffffff;
+    box-shadow: 0 6px 0 var(--green-dark), 0 10px 22px rgba(22, 163, 74, 0.28);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(3px) scale(0.99);
+    box-shadow: 0 3px 0 var(--green-dark);
+  }
+
+  .btn-secondary {
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-warn {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #18181b;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #ffffff;
+  }
+
+  .btn-sm {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  .btn-sm.btn-primary {
+    box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
+  }
+
+  /* Play screen */
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  .meta-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .cat-pill {
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.14s var(--ease-spring), background-color 0.18s ease;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.92);
+  }
+
+  /* GPU-smooth SVG Timer Ring */
+  .timer-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px 0 14px;
+  }
+
+  .timer-svg-box {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  .timer-svg-box.urgent {
+    animation: urgentPulse 0.65s ease-in-out infinite alternate;
+  }
+
+  @keyframes urgentPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+  }
+
+  .timer-svg {
+    width: 78px;
+    height: 78px;
+    transform: rotate(-90deg);
+  }
+
+  .timer-track {
+    fill: var(--surface-solid);
+    stroke: rgba(128, 128, 128, 0.22);
+    stroke-width: 7;
+  }
+
+  .timer-progress {
+    fill: none;
+    stroke: #16a34a;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 201.06;
+    stroke-dashoffset: 0;
+    transition: stroke 0.25s ease;
+    will-change: stroke-dashoffset;
+  }
+
+  .timer-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-num.urgent {
+    color: #dc2626;
+  }
+
+  .question-stage {
+    transition: opacity 0.2s var(--ease-smooth), transform 0.24s var(--ease-spring);
+  }
+
+  .question-stage.swap-out {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.985);
+  }
+
+  .question-box {
+    background: linear-gradient(135deg, var(--q-bg-1), var(--q-bg-2));
+    border: 2px solid var(--q-border);
+    border-radius: 20px;
+    padding: 20px 16px;
+    text-align: center;
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: 900;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-word;
+  }
+
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 5px 0 #14532d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition:
+      transform 0.14s var(--ease-spring),
+      opacity 0.22s ease,
+      filter 0.18s ease,
+      box-shadow 0.14s ease;
+    animation: optIn 0.26s var(--ease-spring) both;
+  }
+
+  .opt-btn:nth-child(2) { animation-delay: 0.04s; }
+  .opt-btn:nth-child(3) { animation-delay: 0.08s; }
+  .opt-btn:nth-child(4) { animation-delay: 0.12s; }
+
+  @keyframes optIn {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  .opt-key {
+    position: absolute;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 12px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+
+  .opt-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #14532d;
+  }
+
+  .opt-btn.wrong {
+    background: linear-gradient(135deg, #ef4444, #991b1b);
+    box-shadow: 0 5px 0 #7f1d1d;
+    animation: optShake 0.34s ease;
+  }
+
+  .opt-btn.correct {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    box-shadow: 0 5px 0 #14532d, 0 0 0 3px #facc15;
+    transform: scale(1.015);
+  }
+
+  .opt-btn.reveal {
+    background: linear-gradient(135deg, #10b981, #047857);
+    box-shadow: 0 5px 0 #064e3b, 0 0 0 3px #fef08a;
+  }
+
+  .opt-btn.dimmed {
+    opacity: 0.45;
+  }
+
+  .opt-btn.eliminated {
+    background: #64748b;
+    box-shadow: none;
+    opacity: 0.28;
+    transform: scale(0.95);
+    pointer-events: none;
+    text-decoration: line-through;
+  }
+
+  @keyframes optShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    45% { transform: translateX(7px); }
+    70% { transform: translateX(-5px); }
+    88% { transform: translateX(4px); }
+  }
+
+  .lifelines {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .life-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.14s var(--ease-spring), opacity 0.2s ease, background-color 0.2s ease;
+  }
+
+  .life-btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .life-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .life-cost {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .banner {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-weight: 800;
+    text-align: center;
+    font-size: 15px;
+    display: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .banner.win {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    animation: viewEnter 0.24s var(--ease-spring) both;
+  }
+
+  .banner.lose {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    animation: viewEnter 0.24s var(--ease-spring) both;
+  }
+
+  .banner-next-btn {
+    border: 0;
+    background: #166534;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .banner-progress {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 3px;
+    width: 100%;
+    background: #16a34a;
+    transform-origin: right center;
+  }
+
+  .pause-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 22, 0.62);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.18s ease both;
+  }
+
+  .pause-box {
+    width: 100%;
+    max-width: 340px;
+    background: var(--surface-solid);
+    color: var(--text);
+    border-radius: 24px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    animation: viewEnter 0.24s var(--ease-spring) both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .shake {
+    animation: cardShake 0.36s ease;
+  }
+
+  @keyframes cardShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    45% { transform: translateX(8px); }
+    70% { transform: translateX(-5px); }
+    88% { transform: translateX(4px); }
+  }
+
+  /* Result screen */
+  .result-icon {
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .result-title {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  .result-sub {
+    color: var(--muted);
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .result-explain {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 13px 14px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Store */
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .store-item {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 10px;
+    background: var(--surface-soft);
+    text-align: center;
+    transition: transform 0.16s var(--ease-spring);
+  }
+
+  .store-item.active-item {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28);
+  }
+
+  .theme-preview {
+    height: 54px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  }
+
+  .avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .av-opt {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 4px;
+    font-size: 22px;
+    background: var(--surface-soft);
+    color: var(--text);
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.14s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .av-opt:active {
+    transform: scale(0.92);
+  }
+
+  .av-opt.active {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.16);
+  }
+
+  .photo-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Inputs & Settings */
+  .input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 12px;
+    font-size: 16px;
+    margin-bottom: 10px;
+    background: var(--surface-solid);
+    color: var(--text);
+  }
+
+  .toggle-list {
+    display: grid;
+    gap: 8px;
+    margin: 6px 0 14px;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .toggle-row input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .switch {
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    background: #94a3b8;
+    position: relative;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+    transition: transform 0.22s var(--ease-spring);
+  }
+
+  .toggle-row input:checked + .switch {
+    background: #16a34a;
+  }
+
+  .toggle-row input:checked + .switch::after {
+    transform: translateX(-20px);
+  }
+
+  .q-list {
+    max-height: 360px;
+    overflow-y: auto;
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .q-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    background: var(--surface-soft);
+    font-size: 13px;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 520px;
+    background: var(--nav-bg);
+    display: flex;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);
+    z-index: 40;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .nav-btn {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 10px 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--nav-text);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: color 0.18s ease, background-color 0.18s ease, transform 0.14s var(--ease-spring);
+  }
+
+  .nav-btn:active {
+    transform: scale(0.94);
+  }
+
+  .nav-btn .nav-ico {
+    font-size: 19px;
+    line-height: 1.1;
+  }
+
+  .nav-btn.active {
+    color: var(--nav-active-text);
+    background: var(--nav-active-bg);
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translate3d(-50%, -16px, 0);
+    background: #18181b;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    z-index: 70;
+    opacity: 0;
+    pointer-events: none;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+    transition: opacity 0.22s ease, transform 0.24s var(--ease-spring);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  #confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
-<canvas id="confetti"></canvas>
+<div class="bg-orb" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
 <div class="app">
-  <div class="topbar">
+  <header class="topbar">
     <div class="profile-mini">
       <div class="avatar-badge" id="topAvatar">😎</div>
-      <div>
+      <div class="profile-info">
         <div class="player-name" id="topName">لاعب فردي</div>
-        <div class="player-sub" id="topLevel">المستوى 1</div>
+        <div class="level-row">
+          <div class="player-sub" id="topLevel">المستوى 1</div>
+          <div class="xp-track" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+        </div>
       </div>
     </div>
     <div class="stats-row">
-      <div class="pill" id="topCoins">🪙 100</div>
-      <div class="pill streak" id="topStreak">🔥 0</div>
+      <div class="pill" id="topCoins" title="العملات">🪙 100</div>
+      <div class="pill streak" id="topStreak" title="السلسلة الحالية">🔥 0</div>
     </div>
-  </div>
+  </header>
 
-  <!-- الرئيسية -->
-  <section id="view-home" class="card">
-    <h1 class="hero-title">العب الان</h1>
-    <p class="hero-desc">مرحبا😎.</p>
-    <div class="cats" id="homeCategories"></div>
-    <button class="btn btn-primary" id="btnStart">ابدأ التحدي الآن</button>
-    <div style="margin-top:12px; font-size:13px; color:var(--muted); text-align:center;" id="dbCountText"></div>
-  </section>
+  <main>
+    <!-- الرئيسية -->
+    <section id="view-home" class="card view-enter">
+      <div class="hero-header">
+        <h1 class="hero-title">تحدي الألغاز</h1>
+        <p class="hero-desc">اختر التصنيف وابدأ اللعب بسرعة وسلاسة</p>
+      </div>
+      <div class="home-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="homeBestStreak">0</div>
+          <div class="mini-stat-lbl">أفضل سلسلة</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="homeCorrect">0</div>
+          <div class="mini-stat-lbl">إجابات صحيحة</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="homeAccuracy">0%</div>
+          <div class="mini-stat-lbl">الدقة</div>
+        </div>
+      </div>
+      <div class="section-label">اختر التصنيف:</div>
+      <div class="cats" id="homeCategories"></div>
+      <button class="btn btn-primary" id="btnStart" type="button">ابدأ التحدي الآن</button>
+      <div class="db-count" id="dbCountText"></div>
+    </section>
 
-  <!-- اللعب -->
-  <section id="view-play" class="card hidden">
-    <div class="quiz-meta">
-      <span id="qCounter">سؤال 1</span>
-      <span id="qCat">ألغاز ذكاء</span>
-      <span class="attempt-badge">محاولة واحدة</span>
-    </div>
-    <div class="timer-wrap">
-      <div class="timer-ring" id="timerRing" data-sec="15">--</div>
-    </div>
-    <div class="question-box" id="questionText">...</div>
-    <div class="options" id="optionsBox"></div>
-    <div class="lifelines">
-      <button class="life-btn" id="life50">✂️ حذف خيار (20)</button>
-      <button class="life-btn" id="lifeTime">⏱️ +10 ثواني (25)</button>
-      <button class="life-btn" id="lifeSkip">⏭️ تخطي (30)</button>
-    </div>
-    <div class="banner" id="feedbackBanner"></div>
-  </section>
+    <!-- اللعب -->
+    <section id="view-play" class="card hidden">
+      <div class="quiz-meta">
+        <div class="meta-group">
+          <button class="icon-btn" id="btnBackHome" type="button" title="رجوع للرئيسية" aria-label="رجوع للرئيسية">🏠</button>
+          <span id="qCounter">سؤال 1</span>
+        </div>
+        <span class="cat-pill" id="qCat">ألغاز ذكاء</span>
+        <div class="meta-group">
+          <button class="icon-btn" id="btnPause" type="button" title="إيقاف مؤقت" aria-label="إيقاف مؤقت">⏸️</button>
+        </div>
+      </div>
 
-  <!-- النتيجة -->
-  <section id="view-result" class="card hidden" style="text-align:center;">
-    <h2 id="resTitle" style="margin:0 0 8px; font-size:24px;">خسرت يا مان حاول تاني</h2>
-    <p id="resSub" style="color:var(--muted); margin:0 0 14px;"></p>
-    <div id="resExplain" style="background:#f4f4f5; padding:12px; border-radius:14px; margin-bottom:16px; font-size:14px;"></div>
-    <button class="btn btn-primary" id="btnRetry">حاول تاني</button>
-  </section>
+      <div class="timer-wrap">
+        <div class="timer-svg-box" id="timerRingBox">
+          <svg class="timer-svg" viewBox="0 0 76 76" aria-hidden="true">
+            <circle class="timer-track" cx="38" cy="38" r="32"></circle>
+            <circle class="timer-progress" id="timerProgress" cx="38" cy="38" r="32"></circle>
+          </svg>
+          <div class="timer-num" id="timerRing" data-sec="15">15</div>
+        </div>
+      </div>
 
-  <!-- المتجر -->
-  <section id="view-store" class="card hidden">
-    <h2 style="margin:0 0 10px;">المتجر (خلفيات وصور ملف شخصي)</h2>
-    <h3 style="margin:10px 0 8px; font-size:15px;">الخلفيات</h3>
-    <div class="store-grid" id="themesGrid"></div>
-    <h3 style="margin:16px 0 8px; font-size:15px;">صور الملف الشخصي (أفاتارات)</h3>
-    <div class="avatar-grid" id="avatarsGrid"></div>
-    <h3 style="margin:16px 0 8px; font-size:15px;">رفع صورة من هاتفك</h3>
-    <input type="file" accept="image/*" id="customPhotoInput" class="input" />
-  </section>
+      <div class="question-stage" id="questionStage">
+        <div class="question-box" id="questionText">...</div>
+        <div class="options" id="optionsBox"></div>
+      </div>
 
-  <!-- خانة بيانات الأسئلة -->
-  <section id="view-data" class="card hidden">
-    <h2 style="margin:0 0 8px;">خانة بيانات الأسئلة (200 سؤال مدمج)</h2>
-    <input class="input" id="searchQ" placeholder="ابحث في الأسئلة..." />
-<div id="adminControls" class="hidden">
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-      <button class="btn btn-secondary btn-sm" id="btnExportJson">تصدير JSON</button>
-      <button class="btn btn-secondary btn-sm" id="btnExportCsv">تصدير CSV</button>
-      <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-        استيراد JSON <input type="file" accept=".json" id="importJsonInput" hidden />
-      </label>
-      <button class="btn btn-danger btn-sm" id="btnResetDb">استعادة 200 سؤال</button>
-    </div>
-    <details style="margin-bottom:12px;">
-      <summary style="font-weight:800; cursor:pointer; margin-bottom:8px;">+ إضافة سؤال جديد</summary>
-      <input class="input" id="newCat" placeholder="التصنيف (مثال: ألغاز ذكاء)" />
-      <input class="input" id="newQ" placeholder="نص السؤال" />
-      <input class="input" id="newO1" placeholder="الخيار 1" />
-      <input class="input" id="newO2" placeholder="الخيار 2" />
-      <input class="input" id="newO3" placeholder="الخيار 3" />
-      <input class="input" id="newAns" placeholder="الإجابة الصحيحة (مطابقة لأحد الخيارات)" />
-      <input class="input" id="newExp" placeholder="شرح مختصر (اختياري)" />
-      <button class="btn btn-primary" id="btnAddQ">حفظ السؤال</button>
-    </details>
-    <div class="q-list" id="qList"></div>
-  </section>
+      <div class="lifelines">
+        <button class="life-btn" id="life50" type="button">
+          <span>✂️ حذف خيار</span>
+          <span class="life-cost">20 عملة</span>
+        </button>
+        <button class="life-btn" id="lifeTime" type="button">
+          <span>⏱️ +10 ثواني</span>
+          <span class="life-cost">25 عملة</span>
+        </button>
+        <button class="life-btn" id="lifeSkip" type="button">
+          <span>⏭️ تخطي</span>
+          <span class="life-cost">30 عملة</span>
+        </button>
+      </div>
 
-  <!-- الإعدادات -->
-  <section id="view-settings" class="card hidden">
-    <h2 style="margin:0 0 10px;">الإعدادات والملف الشخصي الفردي</h2>
-    <label style="font-size:13px; font-weight:700;">اسم اللاعب</label>
-    <input class="input" id="inputName" placeholder="اكتب اسمك" />
-    <label style="font-size:13px; font-weight:700;">وقت السؤال (بالثواني)</label>
-    <input class="input" type="number" id="inputTime" min="5" max="60" value="15" />
-    <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <button class="btn btn-primary" id="btnSaveSettings">حفظ الإعدادات</button>
-      <button class="btn btn-warn" id="btnTestSound">اختبار الصوت والنطق</button>
-    </div>
-    <div id="soundStatus" style="font-size:13px; color:var(--muted);"></div>
-  </section>
+      <div class="banner" id="feedbackBanner" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- النتيجة -->
+    <section id="view-result" class="card hidden" style="text-align:center;">
+      <div class="result-icon" id="resIcon">😅</div>
+      <h2 class="result-title" id="resTitle">خسرت يا مان حاول تاني</h2>
+      <p class="result-sub" id="resSub"></p>
+      <div class="result-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="resStreak">0</div>
+          <div class="mini-stat-lbl">السلسلة</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="resBest">0</div>
+          <div class="mini-stat-lbl">أفضل سلسلة</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val" id="resCoins">0</div>
+          <div class="mini-stat-lbl">عملات الجولة</div>
+        </div>
+      </div>
+      <div class="result-explain" id="resExplain"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnRetry" type="button">حاول تاني</button>
+        <button class="btn btn-secondary" id="btnResultHome" type="button">الرئيسية</button>
+      </div>
+    </section>
+
+    <!-- المتجر -->
+    <section id="view-store" class="card hidden">
+      <h2 style="margin:0 0 10px; font-size:20px; font-weight:900;">المتجر</h2>
+      <h3 class="section-label">الخلفيات</h3>
+      <div class="store-grid" id="themesGrid"></div>
+      <h3 class="section-label" style="margin-top:16px;">صور الملف الشخصي</h3>
+      <div class="avatar-grid" id="avatarsGrid"></div>
+      <h3 class="section-label" style="margin-top:16px;">رفع صورة من جهازك</h3>
+      <div class="photo-actions">
+        <input type="file" accept="image/*" id="customPhotoInput" class="input" style="margin-bottom:0;" />
+        <button class="btn btn-secondary btn-sm hidden" id="btnRemovePhoto" type="button">حذف</button>
+      </div>
+    </section>
+
+    <!-- خانة بيانات الأسئلة -->
+    <section id="view-data" class="card hidden">
+      <h2 style="margin:0 0 8px; font-size:20px; font-weight:900;">خانة بيانات الأسئلة</h2>
+      <input class="input" id="searchQ" placeholder="ابحث في الأسئلة..." />
+      <div id="adminControls" class="hidden">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-secondary btn-sm" id="btnExportJson" type="button">تصدير JSON</button>
+          <button class="btn btn-secondary btn-sm" id="btnExportCsv" type="button">تصدير CSV</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            استيراد JSON <input type="file" accept=".json" id="importJsonInput" hidden />
+          </label>
+          <button class="btn btn-danger btn-sm" id="btnResetDb" type="button">استعادة 200 سؤال</button>
+        </div>
+        <details style="margin-bottom:12px;">
+          <summary style="font-weight:800; cursor:pointer; margin-bottom:8px;">+ إضافة سؤال جديد</summary>
+          <input class="input" id="newCat" placeholder="التصنيف (مثال: ألغاز ذكاء)" />
+          <input class="input" id="newQ" placeholder="نص السؤال" />
+          <input class="input" id="newO1" placeholder="الخيار 1" />
+          <input class="input" id="newO2" placeholder="الخيار 2" />
+          <input class="input" id="newO3" placeholder="الخيار 3" />
+          <input class="input" id="newAns" placeholder="الإجابة الصحيحة (مطابقة لأحد الخيارات)" />
+          <input class="input" id="newExp" placeholder="شرح مختصر (اختياري)" />
+          <button class="btn btn-primary" id="btnAddQ" type="button">حفظ السؤال</button>
+        </details>
+      </div>
+      <div class="q-list" id="qList"></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="view-settings" class="card hidden">
+      <h2 style="margin:0 0 12px; font-size:20px; font-weight:900;">الإعدادات والملف الشخصي</h2>
+      <label class="section-label" for="inputName">اسم اللاعب</label>
+      <input class="input" id="inputName" maxlength="24" placeholder="اكتب اسمك" />
+      <label class="section-label" for="inputTime">وقت السؤال (بالثواني: 5 إلى 60)</label>
+      <input class="input" type="number" id="inputTime" min="5" max="60" value="15" />
+
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <span>🔊 المؤثرات الصوتية</span>
+          <input type="checkbox" id="toggleSfx" checked />
+          <span class="switch"></span>
+        </label>
+        <label class="toggle-row">
+          <span>🗣️ النطق العربي</span>
+          <input type="checkbox" id="toggleVoice" checked />
+          <span class="switch"></span>
+        </label>
+        <label class="toggle-row">
+          <span>📳 اهتزاز اللمس (للهاتف)</span>
+          <input type="checkbox" id="toggleHaptics" checked />
+          <span class="switch"></span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSaveSettings" type="button">حفظ الإعدادات</button>
+        <button class="btn btn-warn" id="btnTestSound" type="button">اختبار الصوت</button>
+      </div>
+      <div id="soundStatus" style="font-size:13px; font-weight:700; color:var(--muted); margin-top:10px; text-align:center;"></div>
+    </section>
+  </main>
 </div>
 
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="home">الرئيسية</button>
-  <button class="nav-btn" data-tab="store">المتجر</button>
-    <button class="nav-btn hidden" id="navDataBtn" data-tab="data">الأسئلة</button>
-  <button class="nav-btn" data-tab="settings">الإعدادات</button>
+<!-- Pause Modal -->
+<div class="pause-overlay hidden" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+  <div class="pause-box">
+    <div style="font-size:42px; margin-bottom:6px;">⏸️</div>
+    <h2 id="pauseTitle" style="margin:0 0 6px; font-size:22px; font-weight:900;">اللعبة متوقفة مؤقتاً</h2>
+    <p style="margin:0 0 16px; color:var(--muted); font-size:14px; font-weight:700;">المؤقت متوقف، خذ نفسك وأكمل متى تريد.</p>
+    <div style="display:grid; gap:8px;">
+      <button class="btn btn-primary" id="btnResume" type="button">استئناف اللعب</button>
+      <button class="btn btn-secondary" id="btnPauseHome" type="button">العودة للرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <button class="nav-btn active" data-tab="home" type="button">
+    <span class="nav-ico">🏠</span>
+    <span>الرئيسية</span>
+  </button>
+  <button class="nav-btn" data-tab="store" type="button">
+    <span class="nav-ico">🛍️</span>
+    <span>المتجر</span>
+  </button>
+  <button class="nav-btn hidden" id="navDataBtn" data-tab="data" type="button">
+    <span class="nav-ico">📚</span>
+    <span>الأسئلة</span>
+  </button>
+  <button class="nav-btn" data-tab="settings" type="button">
+    <span class="nav-ico">⚙️</span>
+    <span>الإعدادات</span>
+  </button>
 </nav>
 
 <script>
-const STORAGE_KEY = "quiz_solo_state_v1";
-const DB_KEY = "quiz_solo_db_v1";
+(() => {
+  "use strict";
 
-const THEMES = [
-  { id: "default", name: "تيك توك", price: 0, grad: "linear-gradient(135deg,#ff9966,#8e2de2)" },
-  { id: "neon", name: "نيون ليلي", price: 80, grad: "linear-gradient(135deg,#0f172a,#06b6d4)" },
-  { id: "emerald", name: "زمردي", price: 100, grad: "linear-gradient(135deg,#064e3b,#10b981)" },
-  { id: "royal", name: "ملكي", price: 140, grad: "linear-gradient(135deg,#1e1b4b,#db2777)" },
-  { id: "sunset", name: "غروب", price: 180, grad: "linear-gradient(135deg,#f59e0b,#be123c)" },
-  { id: "dark", name: "داكن", price: 220, grad: "linear-gradient(135deg,#111827,#374151)" }
-];
+  const STORAGE_KEY = "quiz_solo_state_v1";
+  const DB_KEY = "quiz_solo_db_v2";
+  const OLD_DB_KEY = "quiz_solo_db_v1";
+  const TIMER_CIRCUMFERENCE = 2 * Math.PI * 32; // ~201.06
+  const AUTO_NEXT_MS = 1600;
+  const LOSE_DELAY_MS = 1150;
 
-const AVATARS = [
-  { icon: "😎", price: 0 }, { icon: "🧠", price: 0 }, { icon: "🦁", price: 40 },
-  { icon: "🦊", price: 40 }, { icon: "🤖", price: 60 }, { icon: "👑", price: 90 },
-  { icon: "🔥", price: 70 }, { icon: "🐉", price: 120 }, { icon: "🎯", price: 50 },
-  { icon: "⚡", price: 60 }, { icon: "🦉", price: 80 }, { icon: "🚀", price: 100 },
-  { icon: "🐯", price: 90 }, { icon: "🏆", price: 150 }
-];
+  const THEMES = [
+    { id: "default", name: "تيك توك", price: 0, meta: "#ff5e62", grad: "linear-gradient(135deg,#ff9966,#8e2de2)" },
+    { id: "neon", name: "نيون ليلي", price: 80, meta: "#0b1220", grad: "linear-gradient(135deg,#0f172a,#06b6d4)" },
+    { id: "emerald", name: "زمردي", price: 100, meta: "#064e3b", grad: "linear-gradient(135deg,#064e3b,#10b981)" },
+    { id: "royal", name: "ملكي", price: 140, meta: "#1e1b4b", grad: "linear-gradient(135deg,#1e1b4b,#db2777)" },
+    { id: "sunset", name: "غروب", price: 180, meta: "#ea580c", grad: "linear-gradient(135deg,#f59e0b,#be123c)" },
+    { id: "dark", name: "داكن", price: 220, meta: "#0f141c", grad: "linear-gradient(135deg,#111827,#374151)" }
+  ];
 
-const SEED_TEMPLATES = [
-  { cat: "ألغاز ذكاء", q: "رجل عنده 4 بنات ولكل بنت أخ واحد، كم عدد أبناء الرجل؟", opts: ["5", "8", "6"], ans: "5", exp: "الأخ الواحد مشترك بين البنات الأربع." },
-  { cat: "ألغاز ذكاء", q: "ما الشيء الذي يمشي بلا رجلين ويبكي بلا عينين؟", opts: ["السحاب", "النهر", "الريح"], ans: "السحاب", exp: "السحاب يمطر دون عيون." },
-  { cat: "رياضيات", q: "ناتج 12 × 8 يساوي؟", opts: ["96", "86", "108"], ans: "96", exp: "12 × 8 = 96." },
-  { cat: "جغرافيا", q: "ما هي عاصمة المملكة العربية السعودية؟", opts: ["الرياض", "جدة", "الدمام"], ans: "الرياض", exp: "الرياض هي العاصمة." },
-  { cat: "تاريخ", q: "في أي قارة تقع مصر؟", opts: ["أفريقيا", "آسيا", "أوروبا"], ans: "أفريقيا", exp: "تقع مصر في شمال شرق أفريقيا." },
-  { cat: "علوم", q: "ما الكوكب الأقرب إلى الشمس؟", opts: ["عطارد", "الزهرة", "المريخ"], ans: "عطارد", exp: "عطارد أقرب كوكب للشمس." },
-  { cat: "ثقافة إسلامية", q: "كم عدد سور القرآن الكريم؟", opts: ["114", "112", "120"], ans: "114", exp: "القرآن الكريم 114 سورة." },
-  { cat: "رياضة", q: "كم عدد لاعبي فريق كرة القدم في الملعب؟", opts: ["11", "10", "9"], ans: "11", exp: "11 لاعباً لكل فريق." }
-];
+  const AVATARS = [
+    { icon: "😎", price: 0 }, { icon: "🧠", price: 0 }, { icon: "🦁", price: 40 },
+    { icon: "🦊", price: 40 }, { icon: "🤖", price: 60 }, { icon: "👑", price: 90 },
+    { icon: "🔥", price: 70 }, { icon: "🐉", price: 120 }, { icon: "🎯", price: 50 },
+    { icon: "⚡", price: 60 }, { icon: "🦉", price: 80 }, { icon: "🚀", price: 100 },
+    { icon: "🐯", price: 90 }, { icon: "🏆", price: 150 }
+  ];
 
-function build200Questions() {
-  const list = [];
-  for (let i = 1; i <= 200; i++) {
-    const base = SEED_TEMPLATES[(i - 1) % SEED_TEMPLATES.length];
-    const isBase = i <= SEED_TEMPLATES.length;
-    if (isBase) {
-      list.push({ id: i, category: base.cat, question_text: base.q, options: base.opts, correct_answer: base.ans, explanation: base.exp, time_limit: 15 });
-    } else if (base.cat === "رياضيات") {
-      const a = (i % 15) + 3;
-      const b = (i % 9) + 2;
-      const ans = String(a * b);
-      const opts = shuffle([ans, String(a * b + 2), String(Math.max(1, a * b - 3))]);
-      list.push({ id: i, category: "رياضيات", question_text: `ما ناتج ضرب ${a} × ${b}؟`, options: opts, correct_answer: ans, explanation: `${a} × ${b} = ${ans}`, time_limit: 15 });
+  const CURATED_QUESTIONS = [
+    // ألغاز ذكاء
+    { cat: "ألغاز ذكاء", q: "رجل عنده 4 بنات ولكل بنت أخ واحد، كم عدد أبناء الرجل؟", opts: ["5", "8", "6"], ans: "5", exp: "الأخ الواحد مشترك بين البنات الأربع." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي يمشي بلا رجلين ويبكي بلا عينين؟", opts: ["السحاب", "النهر", "الريح"], ans: "السحاب", exp: "السحاب يتحرك في السماء ويمطر." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي كلما أخذت منه كبر؟", opts: ["الحفرة", "الجبل", "الظل"], ans: "الحفرة", exp: "كلما حفرت أكثر زاد حجم الحفرة." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي له أسنان ولا يعض؟", opts: ["المشط", "الساعة", "القلم"], ans: "المشط", exp: "للمشط أسنان لتمشيط الشعر." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي يكتب ولا يقرأ؟", opts: ["القلم", "الكتاب", "الورقة"], ans: "القلم", exp: "القلم يكتب الحروف لكنه لا يقرأها." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي يدور حول البيت دون أن يتحرك؟", opts: ["الجدار", "الباب", "السقف"], ans: "الجدار", exp: "السور أو الجدار يحيط بالبيت وهو ثابت." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي له عين واحدة ولا يرى بها؟", opts: ["الإبرة", "المرآة", "النافذة"], ans: "الإبرة", exp: "عين الإبرة يُدخل فيها الخيط." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي يقرصك ولا تراه؟", opts: ["الجوع", "النحلة", "الشمس"], ans: "الجوع", exp: "يُقال قرصة الجوع وهو إحساس غير مرئي." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي إذا غليته تجمّد؟", opts: ["البيض", "الماء", "الحليب"], ans: "البيض", exp: "البيض السائل يصبح صلباً عند الغلي." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟", opts: ["الهاتف", "الراديو", "الجرس"], ans: "الهاتف", exp: "الهاتف ينقل الصوت فيسمع ويتكلم مجازاً." },
+    { cat: "ألغاز ذكاء", q: "كم شهراً في السنة الميلادية يحتوي على 28 يوماً؟", opts: ["12 شهراً", "شهر واحد", "6 أشهر"], ans: "12 شهراً", exp: "كل الشهور تحتوي على 28 يوماً على الأقل." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي يكون أخضر في الأرض وأسود في السوق وأحمر في البيت؟", opts: ["الشاي", "التفاح", "الزيتون"], ans: "الشاي", exp: "ورق الشاي أخضر، وعند تجفيفه أسود، وعند غليه أحمر." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي يخترق الزجاج ولا يكسره؟", opts: ["الضوء", "الماء", "الحديد"], ans: "الضوء", exp: "الضوء يمر عبر الزجاج الشفاف دون كسره." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي كلما زاد نقص؟", opts: ["العمر", "المال", "الوقت"], ans: "العمر", exp: "كلما زادت سنوات عمرك نقص الباقي منه." },
+    { cat: "ألغاز ذكاء", q: "أنت تقود حافلة فيها 10 ركاب، نزل 3 وركب 5، ما اسم السائق؟", opts: ["اسمك أنت", "محمد", "علي"], ans: "اسمك أنت", exp: "السؤال بدأ بعبارة: أنت تقود الحافلة." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي نبضه مستمر وليس له قلب؟", opts: ["الساعة", "السيارة", "الحاسوب"], ans: "الساعة", exp: "الساعة تدق بانتظام كالنبض." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي يحمل قنطاراً ولا يحمل مسماراً؟", opts: ["البحر", "الجمل", "السيارة"], ans: "البحر", exp: "البحر يحمل السفن الثقيلة ويغرق فيه المسمار." },
+    { cat: "ألغاز ذكاء", q: "ما الشيء الذي ليس له بداية ولا نهاية؟", opts: ["الدائرة", "المثلث", "المربع"], ans: "الدائرة", exp: "شكل الدائرة متصل بالكامل بلا بداية أو نهاية." },
+
+    // جغرافيا
+    { cat: "جغرافيا", q: "ما هي عاصمة المملكة العربية السعودية؟", opts: ["الرياض", "جدة", "الدمام"], ans: "الرياض", exp: "الرياض هي عاصمة السعودية وأكبر مدنها." },
+    { cat: "جغرافيا", q: "ما هي عاصمة مصر؟", opts: ["القاهرة", "الإسكندرية", "الجيزة"], ans: "القاهرة", exp: "القاهرة هي عاصمة جمهورية مصر العربية." },
+    { cat: "جغرافيا", q: "ما هي أكبر قارة في العالم من حيث المساحة؟", opts: ["آسيا", "أفريقيا", "أمريكا الشمالية"], ans: "آسيا", exp: "آسيا أكبر قارات العالم مساحة وسكاناً." },
+    { cat: "جغرافيا", q: "ما هو أطول نهر في أفريقيا؟", opts: ["نهر النيل", "نهر الكونغو", "نهر النيجر"], ans: "نهر النيل", exp: "يمتد نهر النيل لأكثر من 6650 كم." },
+    { cat: "جغرافيا", q: "ما هي عاصمة دولة الإمارات العربية المتحدة؟", opts: ["أبوظبي", "دبي", "الشارقة"], ans: "أبوظبي", exp: "أبوظبي هي العاصمة الاتحادية للإمارات." },
+    { cat: "جغرافيا", q: "ما هي عاصمة المملكة الأردنية الهاشمية؟", opts: ["عمّان", "إربد", "العقبة"], ans: "عمّان", exp: "عمّان هي عاصمة الأردن." },
+    { cat: "جغرافيا", q: "ما هي عاصمة المغرب؟", opts: ["الرباط", "الدار البيضاء", "مراكش"], ans: "الرباط", exp: "الرباط هي العاصمة الإدارية للمغرب." },
+    { cat: "جغرافيا", q: "في أي قارة تقع دولة البرازيل؟", opts: ["أمريكا الجنوبية", "أمريكا الشمالية", "أوروبا"], ans: "أمريكا الجنوبية", exp: "البرازيل أكبر دولة في أمريكا الجنوبية." },
+    { cat: "جغرافيا", q: "ما هو أكبر محيط في العالم؟", opts: ["المحيط الهادئ", "المحيط الأطلسي", "المحيط الهندي"], ans: "المحيط الهادئ", exp: "يغطي المحيط الهادئ نحو ثلث سطح الأرض." },
+    { cat: "جغرافيا", q: "ما هي أعلى قمة جبلية في العالم؟", opts: ["إيفرست", "كي تو", "كليمنجارو"], ans: "إيفرست", exp: "يبلغ ارتفاع قمة إيفرست 8848.86 متراً." },
+    { cat: "جغرافيا", q: "ما هي عاصمة اليابان؟", opts: ["طوكيو", "أوساكا", "كيوتو"], ans: "طوكيو", exp: "طوكيو هي عاصمة اليابان منذ عام 1868." },
+    { cat: "جغرافيا", q: "ما هي أصغر قارة في العالم؟", opts: ["أستراليا", "أوروبا", "أمريكا الجنوبية"], ans: "أستراليا", exp: "أستراليا (أوقيانوسيا) هي أصغر القارات." },
+    { cat: "جغرافيا", q: "ما هي الدولة التي تُعرف ببلد الألف بحيرة؟", opts: ["فنلندا", "كندا", "إيطاليا"], ans: "فنلندا", exp: "تضم فنلندا أكثر من 180 ألف بحيرة." },
+    { cat: "جغرافيا", q: "ما هي عاصمة قطر؟", opts: ["الدوحة", "الوكرة", "الخور"], ans: "الدوحة", exp: "الدوحة هي عاصمة دولة قطر." },
+    { cat: "جغرافيا", q: "ما هي عاصمة الكويت؟", opts: ["مدينة الكويت", "الأحمدي", "الجهراء"], ans: "مدينة الكويت", exp: "مدينة الكويت هي عاصمة دولة الكويت." },
+    { cat: "جغرافيا", q: "أي مضيق يفصل بين قارتي أفريقيا وأوروبا؟", opts: ["جبل طارق", "هرمز", "باب المندب"], ans: "جبل طارق", exp: "يربط مضيق جبل طارق بين المتوسط والأطلسي." },
+    { cat: "جغرافيا", q: "ما هي أكبر صحراء حارة في العالم؟", opts: ["الصحراء الكبرى", "صحراء الربع الخالي", "صحراء جوبي"], ans: "الصحراء الكبرى", exp: "تقع الصحراء الكبرى في شمال أفريقيا." },
+    { cat: "جغرافيا", q: "ما هي عاصمة إيطاليا؟", opts: ["روما", "ميلانو", "نابولي"], ans: "روما", exp: "روما هي عاصمة إيطاليا التاريخية." },
+
+    // علوم
+    { cat: "علوم", q: "ما الكوكب الأقرب إلى الشمس؟", opts: ["عطارد", "الزهرة", "المريخ"], ans: "عطارد", exp: "عطارد أقرب كواكب المجموعة الشمسية للشمس." },
+    { cat: "علوم", q: "ما الكوكب المعروف بالكوكب الأحمر؟", opts: ["المريخ", "المشتري", "زحل"], ans: "المريخ", exp: "يظهر المريخ أحمر بسبب أكسيد الحديد على سطحه." },
+    { cat: "علوم", q: "ما الغاز الذي يشكّل النسبة الأكبر من الغلاف الجوي؟", opts: ["النيتروجين", "الأكسجين", "ثاني أكسيد الكربون"], ans: "النيتروجين", exp: "يشكّل النيتروجين نحو 78% من الهواء." },
+    { cat: "علوم", q: "ما أكبر كوكب في المجموعة الشمسية؟", opts: ["المشتري", "زحل", "نبتون"], ans: "المشتري", exp: "المشتري هو أضخم كواكب المجموعة الشمسية." },
+    { cat: "علوم", q: "ما هو الرمز الكيميائي للماء؟", opts: ["H2O", "CO2", "O2"], ans: "H2O", exp: "يتكون الماء من ذرتي هيدروجين وذرة أكسجين." },
+    { cat: "علوم", q: "ما العضو المسؤول عن ضخ الدم في جسم الإنسان؟", opts: ["القلب", "الرئتان", "الكبد"], ans: "القلب", exp: "يضخ القلب الدم المحمّل بالأكسجين إلى كافة الجسم." },
+    { cat: "علوم", q: "كم عدد عظام جسم الإنسان البالغ؟", opts: ["206", "180", "250"], ans: "206", exp: "يحتوي الهيكل العظمي للبالغ على 206 عظمات." },
+    { cat: "علوم", q: "ما أسرع حيوان بري في العالم؟", opts: ["الفهد", "الأسد", "الغزال"], ans: "الفهد", exp: "تصل سرعة الفهد إلى نحو 110 كم/ساعة لمسافات قصيرة." },
+    { cat: "علوم", q: "ما هو الكوكب الذي يتميز بحلقات واضحة حوله؟", opts: ["زحل", "عطارد", "الزهرة"], ans: "زحل", exp: "تتكون حلقات زحل من الجليد والصخور." },
+    { cat: "علوم", q: "ما الفيتامين الذي نحصل عليه من أشعة الشمس؟", opts: ["فيتامين د", "فيتامين سي", "فيتامين أ"], ans: "فيتامين د", exp: "يصنّع الجلد فيتامين د عند التعرض للشمس." },
+    { cat: "علوم", q: "ما درجة غليان الماء النقي عند مستوى سطح البحر؟", opts: ["100° مئوية", "90° مئوية", "120° مئوية"], ans: "100° مئوية", exp: "يغلي الماء النقي عند 100 درجة مئوية." },
+    { cat: "علوم", q: "ما أكبر حيوان في العالم على الإطلاق؟", opts: ["الحوت الأزرق", "الفيل الأفريقي", "القرش الأبيض"], ans: "الحوت الأزرق", exp: "يصل طول الحوت الأزرق إلى نحو 30 متراً." },
+    { cat: "علوم", q: "ما العنصر الكيميائي الذي رمزه Fe؟", opts: ["الحديد", "الذهب", "الفضة"], ans: "الحديد", exp: "رمز الحديد مشتق من الاسم اللاتيني Ferrum." },
+    { cat: "علوم", q: "ما العملية التي يصنع بها النبات غذاءه؟", opts: ["البناء الضوئي", "التبخر", "الانصهار"], ans: "البناء الضوئي", exp: "يستخدم النبات ضوء الشمس لإنتاج الغذاء والأكسجين." },
+    { cat: "علوم", q: "كم عدد الكواكب في مجموعتنا الشمسية؟", opts: ["8", "9", "7"], ans: "8", exp: "تضم مجموعتنا الشمسية 8 كواكب معترف بها." },
+    { cat: "علوم", q: "ما الجهاز الذي يُستخدم لقياس درجة الحرارة؟", opts: ["الترمومتر", "البارومتر", "الميكروسكوب"], ans: "الترمومتر", exp: "الترمومتر يقيس درجة الحرارة والبارومتر يقيس الضغط." },
+    { cat: "علوم", q: "أي كوكب يُعرف بأنه أشد كواكب المجموعة الشمسية حرارة؟", opts: ["الزهرة", "عطارد", "المريخ"], ans: "الزهرة", exp: "بسبب غلافه الجوي الكثيف وظاهرة الاحتباس الحراري." },
+
+    // تاريخ
+    { cat: "تاريخ", q: "في أي قارة تقع مصر؟", opts: ["أفريقيا", "آسيا", "أوروبا"], ans: "أفريقيا", exp: "تقع مصر في الركن الشمالي الشرقي لقارة أفريقيا." },
+    { cat: "تاريخ", q: "من هو مخترع المصباح الكهربائي العملي؟", opts: ["توماس إديسون", "أينشتاين", "نيوتن"], ans: "توماس إديسون", exp: "طوّر توماس إديسون المصباح التجاري العملي عام 1879." },
+    { cat: "تاريخ", q: "في أي مدينة تقع الأهرامات الثلاثة؟", opts: ["الجيزة", "الأقصر", "أسوان"], ans: "الجيزة", exp: "تقع أهرامات خوفو وخفرع ومنقرع في الجيزة." },
+    { cat: "تاريخ", q: "من هو القائد المسلم الذي حرر القدس سنة 1187م؟", opts: ["صلاح الدين الأيوبي", "خالد بن الوليد", "طارق بن زياد"], ans: "صلاح الدين الأيوبي", exp: "استعاد صلاح الدين القدس بعد معركة حطين." },
+    { cat: "تاريخ", q: "ما اسم أول عاصمة في الدولة الإسلامية؟", opts: ["المدينة المنورة", "دمشق", "بغداد"], ans: "المدينة المنورة", exp: "كانت المدينة المنورة أول عاصمة لدولة الإسلام." },
+    { cat: "تاريخ", q: "في أي عام تأسست المملكة العربية السعودية الحديثة (التوحيد)؟", opts: ["1932", "1925", "1945"], ans: "1932", exp: "أُعلن توحيد المملكة في سبتمبر 1932م." },
+    { cat: "تاريخ", q: "أي حضارة بنت حدائق بابل المعلقة؟", opts: ["البابلية", "الرومانية", "اليونانية"], ans: "البابلية", exp: "تُنسب حدائق بابل المعلقة إلى الحضارة البابلية في العراق." },
+    { cat: "تاريخ", q: "من هو مؤلف كتاب القانون في الطب؟", opts: ["ابن سينا", "الخوارزمي", "ابن خلدون"], ans: "ابن سينا", exp: "كان كتاب القانون في الطب مرجعاً طبياً لقرون." },
+    { cat: "تاريخ", q: "من يُلقب بمؤسس علم الجبر؟", opts: ["الخوارزمي", "ابن الهيثم", "جابر بن حيان"], ans: "الخوارزمي", exp: "أسس محمد بن موسى الخوارزمي علم الجبر." },
+    { cat: "تاريخ", q: "من هو العالم المسلم مؤسس علم البصريات؟", opts: ["ابن الهيثم", "ابن بطوطة", "الرازي"], ans: "ابن الهيثم", exp: "يُعد الحسن بن الهيثم رائد علم البصريات الحديث." },
+    { cat: "تاريخ", q: "في أي دولة يقع تاج محل؟", opts: ["الهند", "باكستان", "إيران"], ans: "الهند", exp: "يقع تاج محل في مدينة أغرا بالهند." },
+    { cat: "تاريخ", q: "ما هي المدينة التي كانت تُعرف قديماً باسم يثرب؟", opts: ["المدينة المنورة", "مكة المكرمة", "الطائف"], ans: "المدينة المنورة", exp: "تغيّر اسمها إلى المدينة المنورة بعد الهجرة النبوية." },
+    { cat: "تاريخ", q: "من هو الرحالة المسلم الشهير صاحب كتاب تحفة النظار؟", opts: ["ابن بطوطة", "الإدريسي", "المسعودي"], ans: "ابن بطوطة", exp: "طاف ابن بطوطة أرجاء العالم في القرن الرابع عشر." },
+    { cat: "تاريخ", q: "في أي سنة فُتحت قناة السويس للملاحة؟", opts: ["1869", "1901", "1850"], ans: "1869", exp: "افتُتحت قناة السويس رسمياً عام 1869م." },
+
+    // ثقافة إسلامية
+    { cat: "ثقافة إسلامية", q: "كم عدد سور القرآن الكريم؟", opts: ["114", "112", "120"], ans: "114", exp: "يتكون القرآن الكريم من 114 سورة." },
+    { cat: "ثقافة إسلامية", q: "ما هي أطول سورة في القرآن الكريم؟", opts: ["سورة البقرة", "سورة آل عمران", "سورة النساء"], ans: "سورة البقرة", exp: "سورة البقرة 286 آية وهي أطول سور القرآن." },
+    { cat: "ثقافة إسلامية", q: "ما هي أقصر سورة في القرآن الكريم؟", opts: ["سورة الكوثر", "سورة الإخلاص", "سورة العصر"], ans: "سورة الكوثر", exp: "سورة الكوثر ثلاث آيات قصار." },
+    { cat: "ثقافة إسلامية", q: "كم عدد أركان الإسلام؟", opts: ["5", "6", "4"], ans: "5", exp: "الشهادتان، الصلاة، الزكاة، الصوم، والحج." },
+    { cat: "ثقافة إسلامية", q: "كم عدد أركان الإيمان؟", opts: ["6", "5", "7"], ans: "6", exp: "الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر." },
+    { cat: "ثقافة إسلامية", q: "ما هو الشهر الذي أُنزل فيه القرآن الكريم؟", opts: ["رمضان", "شعبان", "محرم"], ans: "رمضان", exp: "شهر رمضان الذي أُنزل فيه القرآن." },
+    { cat: "ثقافة إسلامية", q: "ما هي السورة التي تُلقب بقلب القرآن؟", opts: ["سورة يس", "سورة الملك", "سورة الرحمن"], ans: "سورة يس", exp: "اشتهرت سورة يس بلقب قلب القرآن." },
+    { cat: "ثقافة إسلامية", q: "ما هي أول سورة نزلت من القرآن الكريم؟", opts: ["سورة العلق", "سورة الفاتحة", "سورة المدثر"], ans: "سورة العلق", exp: "أول ما نزل: اقرأ باسم ربك الذي خلق." },
+    { cat: "ثقافة إسلامية", q: "كم عدد أجزاء القرآن الكريم؟", opts: ["30", "28", "40"], ans: "30", exp: "يُقسّم القرآن الكريم إلى 30 جزءاً." },
+    { cat: "ثقافة إسلامية", q: "من هو أول الخلفاء الراشدين؟", opts: ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان"], ans: "أبو بكر الصديق", exp: "تولى أبو بكر الصديق الخلافة بعد وفاة النبي ﷺ." },
+    { cat: "ثقافة إسلامية", q: "ما اسم السورة التي لا تبدأ بالبسملة؟", opts: ["سورة التوبة", "سورة الأنفال", "سورة محمد"], ans: "سورة التوبة", exp: "سورة التوبة هي السورة الوحيدة التي لا تبدأ بالبسملة." },
+    { cat: "ثقافة إسلامية", q: "كم عدد الصلوات المفروضة في اليوم والليلة؟", opts: ["5", "4", "6"], ans: "5", exp: "الفجر والظهر والعصر والمغرب والعشاء." },
+    { cat: "ثقافة إسلامية", q: "ما اسم الغار الذي كان يتعبد فيه النبي ﷺ قبل البعثة؟", opts: ["غار حراء", "غار ثور", "غار أحد"], ans: "غار حراء", exp: "نزل الوحي لأول مرة في غار حراء." },
+    { cat: "ثقافة إسلامية", q: "كم عدد أبواب الجنة؟", opts: ["8", "7", "10"], ans: "8", exp: "للجنة ثمانية أبواب." },
+    { cat: "ثقافة إسلامية", q: "من هو الصحابي الذي لُقّب بالفاروق؟", opts: ["عمر بن الخطاب", "علي بن أبي طالب", "خالد بن الوليد"], ans: "عمر بن الخطاب", exp: "لُقّب عمر بالفاروق لأنه فرّق بين الحق والباطل." },
+
+    // رياضة
+    { cat: "رياضة", q: "كم عدد لاعبي فريق كرة القدم في الملعب؟", opts: ["11", "10", "9"], ans: "11", exp: "يتكون كل فريق من 11 لاعباً بما فيهم الحارس." },
+    { cat: "رياضة", q: "كم دقيقة مدة شوطي مباراة كرة القدم الأصلية؟", opts: ["90 دقيقة", "80 دقيقة", "100 دقيقة"], ans: "90 دقيقة", exp: "شوطان كل شوط 45 دقيقة." },
+    { cat: "رياضة", q: "كل كم سنة تُقام بطولة كأس العالم لكرة القدم؟", opts: ["4 سنوات", "سنتين", "3 سنوات"], ans: "4 سنوات", exp: "تُقام بطولة كأس العالم كل أربع سنوات." },
+    { cat: "رياضة", q: "ما هي الدولة التي استضافت كأس العالم 2022؟", opts: ["قطر", "روسيا", "البرازيل"], ans: "قطر", exp: "قطر أول دولة عربية تستضيف كأس العالم." },
+    { cat: "رياضة", q: "كم عدد لاعبي فريق كرة السلة داخل الملعب؟", opts: ["5", "6", "7"], ans: "5", exp: "يلعب 5 لاعبين من كل فريق في كرة السلة." },
+    { cat: "رياضة", q: "ما هو لون البطاقة التي تعني الطرد في كرة القدم؟", opts: ["أحمر", "أصفر", "أزرق"], ans: "أحمر", exp: "البطاقة الحمراء تعني طرد اللاعب مباشرة." },
+    { cat: "رياضة", q: "أي دولة فازت بأكثر عدد من بطولات كأس العالم لكرة القدم؟", opts: ["البرازيل", "ألمانيا", "الأرجنتين"], ans: "البرازيل", exp: "تُوّجت البرازيل بكأس العالم 5 مرات." },
+    { cat: "رياضة", q: "في أي رياضة يُستخدم المصطلح (تسلل / أوفسايد)؟", opts: ["كرة القدم", "كرة السلة", "التنس"], ans: "كرة القدم", exp: "التسلل قانون شهير في كرة القدم." },
+    { cat: "رياضة", q: "كم عدد الحلقات في شعار الألعاب الأولمبية؟", opts: ["5", "4", "6"], ans: "5", exp: "ترمز الحلقات الخمس إلى قارات العالم." },
+    { cat: "رياضة", q: "كم عدد لاعبي فريق الكرة الطائرة في الملعب؟", opts: ["6", "5", "7"], ans: "6", exp: "يلعب 6 لاعبين لكل فريق في الكرة الطائرة." },
+    { cat: "رياضة", q: "كم عدد مربعات رقعة الشطرنج؟", opts: ["64", "49", "81"], ans: "64", exp: "رقعة الشطرنج 8 × 8 = 64 مربعاً." },
+    { cat: "رياضة", q: "أي منتخب تُوّج بلقب كأس العالم 2022؟", opts: ["الأرجنتين", "فرنسا", "البرازيل"], ans: "الأرجنتين", exp: "فازت الأرجنتين على فرنسا بركلات الترجيح." },
+    { cat: "رياضة", q: "في أي رياضة يُطلق لقب (ويمبلدون) على إحدى بطولاتها؟", opts: ["التنس", "الجولف", "الملاكمة"], ans: "التنس", exp: "بطولة ويمبلدون أقدم بطولة تنس في العالم." },
+
+    // ثقافة عامة
+    { cat: "ثقافة عامة", q: "كم عدد أيام السنة الكبيسة؟", opts: ["366", "365", "364"], ans: "366", exp: "يضاف يوم 29 فبراير كل 4 سنوات تقريباً." },
+    { cat: "ثقافة عامة", q: "ما هي عملة المملكة العربية السعودية؟", opts: ["الريال السعودي", "الدينار", "الدرهم"], ans: "الريال السعودي", exp: "الريال هو العملة الرسمية للسعودية." },
+    { cat: "ثقافة عامة", q: "ما هي اللغة الأكثر تحدثاً من حيث عدد الناطقين بها كلغة أم؟", opts: ["الصينية", "الإنجليزية", "الإسبانية"], ans: "الصينية", exp: "اللغة الصينية (الماندرين) الأولى من حيث المتحدثين الأصليين." },
+    { cat: "ثقافة عامة", q: "كم عدد ألوان قوس قزح؟", opts: ["7", "6", "8"], ans: "7", exp: "أحمر، برتقالي، أصفر، أخضر، أزرق، نيلي، بنفسجي." },
+    { cat: "ثقافة عامة", q: "ما هي عاصمة إسبانيا؟", opts: ["مدريد", "برشلونة", "إشبيلية"], ans: "مدريد", exp: "مدريد هي عاصمة إسبانيا." },
+    { cat: "ثقافة عامة", q: "كم عدد حروف اللغة العربية؟", opts: ["28", "26", "30"], ans: "28", exp: "تتألف الأبجدية العربية من 28 حرفاً." },
+    { cat: "ثقافة عامة", q: "ما هو الطائر الذي يُطلق عليه لقب ملك الطيور؟", opts: ["النسر", "الصقر", "الطاووس"], ans: "النسر", exp: "يُعرف النسر بقوته وبصره الحاد." },
+    { cat: "ثقافة عامة", q: "ما هي أكبر مكتبة حرة رقمية/موسوعة تعاونية على الإنترنت؟", opts: ["ويكيبيديا", "جوجل", "يوتيوب"], ans: "ويكيبيديا", exp: "ويكيبيديا أكبر موسوعة حرة متعددة اللغات." },
+    { cat: "ثقافة عامة", q: "كم ثانية في الساعة الواحدة؟", opts: ["3600", "600", "1800"], ans: "3600", exp: "60 دقيقة × 60 ثانية = 3600 ثانية." },
+    { cat: "ثقافة عامة", q: "ما هي المادة التي يصنع منها الزجاج أساساً؟", opts: ["الرمل (السيليكا)", "الحديد", "البلاستيك"], ans: "الرمل (السيليكا)", exp: "يُصهر رمل السيليكا في درجات حرارة عالية لصنع الزجاج." },
+    { cat: "ثقافة عامة", q: "كم عدد أضلاع الشكل السداسي؟", opts: ["6", "5", "8"], ans: "6", exp: "السداسي مضلع له ستة أضلاع." },
+    { cat: "ثقافة عامة", q: "ما هو الحيوان الذي يُسمى سفينة الصحراء؟", opts: ["الجمل", "الحصان", "المها"], ans: "الجمل", exp: "لأن الجمل يتحمل العطش والحر في الصحراء." },
+    { cat: "ثقافة عامة", q: "كم عدد أشهر السنة الهجرية؟", opts: ["12", "11", "13"], ans: "12", exp: "السنة الهجرية تتكون من 12 شهراً قمرياً." },
+    { cat: "ثقافة عامة", q: "ما هو المعدن السائل في درجة حرارة الغرفة؟", opts: ["الزئبق", "الرصاص", "الألمنيوم"], ans: "الزئبق", exp: "الزئبق هو المعدن الوحيد السائل في الحرارة العادية." },
+    { cat: "ثقافة عامة", q: "في أي دولة يقع برج إيفل؟", opts: ["فرنسا", "إيطاليا", "بريطانيا"], ans: "فرنسا", exp: "يقع برج إيفل في العاصمة الفرنسية باريس." }
+  ];
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function makeUniqueOpts(correct, deltas) {
+    const set = new Set([String(correct)]);
+    for (const d of deltas) {
+      const v = Math.max(1, correct + d);
+      if (!set.has(String(v))) set.add(String(v));
+      if (set.size === 3) break;
+    }
+    let fallback = 1;
+    while (set.size < 3) {
+      set.add(String(correct + fallback));
+      fallback++;
+    }
+    return shuffle(Array.from(set));
+  }
+
+  function build200Questions() {
+    const list = CURATED_QUESTIONS.map((item, idx) => ({
+      id: idx + 1,
+      category: item.cat,
+      question_text: item.q,
+      options: item.opts.slice(),
+      correct_answer: item.ans,
+      explanation: item.exp,
+      time_limit: 15
+    }));
+
+    // Fill remaining slots up to 200 with varied, non-repeating math challenges
+    const usedMath = new Set();
+    let id = list.length + 1;
+    let step = 0;
+    while (list.length < 200) {
+      step++;
+      const kind = step % 4;
+      let qText = "";
+      let ansNum = 0;
+      let exp = "";
+      let opts = [];
+
+      if (kind === 0) {
+        const a = ((step * 3) % 14) + 3;
+        const b = ((step * 5) % 11) + 2;
+        qText = `ما ناتج ضرب ${a} × ${b}؟`;
+        ansNum = a * b;
+        exp = `${a} × ${b} = ${ansNum}`;
+        opts = makeUniqueOpts(ansNum, [a, -b, 2, -3, 4]);
+      } else if (kind === 1) {
+        const a = ((step * 17) % 120) + 18;
+        const b = ((step * 11) % 85) + 12;
+        qText = `ما ناتج جمع ${a} + ${b}؟`;
+        ansNum = a + b;
+        exp = `${a} + ${b} = ${ansNum}`;
+        opts = makeUniqueOpts(ansNum, [10, -10, 2, -5, 4]);
+      } else if (kind === 2) {
+        const b = ((step * 7) % 55) + 11;
+        const diff = ((step * 9) % 75) + 14;
+        const a = b + diff;
+        qText = `ما ناتج طرح ${a} − ${b}؟`;
+        ansNum = diff;
+        exp = `${a} − ${b} = ${ansNum}`;
+        opts = makeUniqueOpts(ansNum, [10, -10, 3, -4, 6]);
+      } else {
+        const div = ((step * 3) % 9) + 3;
+        const quot = ((step * 5) % 12) + 3;
+        const dividend = div * quot;
+        qText = `ما ناتج قسمة ${dividend} ÷ ${div}؟`;
+        ansNum = quot;
+        exp = `${dividend} ÷ ${div} = ${ansNum}`;
+        opts = makeUniqueOpts(ansNum, [2, -2, 1, -1, 3]);
+      }
+
+      if (usedMath.has(qText)) continue;
+      usedMath.add(qText);
+      list.push({
+        id: id++,
+        category: "رياضيات",
+        question_text: qText,
+        options: opts,
+        correct_answer: String(ansNum),
+        explanation: exp,
+        time_limit: 15
+      });
+    }
+    return list;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeJsonParse(raw, fallback) {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function defaultState() {
+    return {
+      name: "لاعب فردي",
+      avatar: "😎",
+      customPhoto: "",
+      theme: "default",
+      ownedThemes: ["default"],
+      ownedAvatars: ["😎", "🧠"],
+      coins: 100,
+      streak: 0,
+      bestStreak: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      xp: 0,
+      timeLimit: 15,
+      sfx: true,
+      voice: true,
+      haptics: true
+    };
+  }
+
+  let state = Object.assign(defaultState(), safeJsonParse(localStorage.getItem(STORAGE_KEY) || "null", {}));
+  if (!Array.isArray(state.ownedThemes)) state.ownedThemes = ["default"];
+  if (!Array.isArray(state.ownedAvatars)) state.ownedAvatars = ["😎", "🧠"];
+  if (!state.ownedThemes.includes("default")) state.ownedThemes.unshift("default");
+
+  function loadDb() {
+    let loaded = safeJsonParse(localStorage.getItem(DB_KEY) || "null", null);
+    if (Array.isArray(loaded) && loaded.length > 0) return loaded;
+
+    const fresh = build200Questions();
+    // Migrate custom user-added questions from v1 if any exist
+    const oldDb = safeJsonParse(localStorage.getItem(OLD_DB_KEY) || "null", null);
+    if (Array.isArray(oldDb) && oldDb.length > 200) {
+      const extras = oldDb.filter(q => q && Number(q.id) > 200 && q.question_text && q.correct_answer);
+      if (extras.length) {
+        fresh.unshift(...extras);
+      }
+    }
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(fresh));
+    } catch {}
+    return fresh;
+  }
+
+  let db = loadDb();
+
+  // DOM Cache
+  const els = {
+    metaThemeColor: document.getElementById("metaThemeColor"),
+    topAvatar: document.getElementById("topAvatar"),
+    topName: document.getElementById("topName"),
+    topLevel: document.getElementById("topLevel"),
+    xpFill: document.getElementById("xpFill"),
+    topCoins: document.getElementById("topCoins"),
+    topStreak: document.getElementById("topStreak"),
+    homeBestStreak: document.getElementById("homeBestStreak"),
+    homeCorrect: document.getElementById("homeCorrect"),
+    homeAccuracy: document.getElementById("homeAccuracy"),
+    homeCategories: document.getElementById("homeCategories"),
+    dbCountText: document.getElementById("dbCountText"),
+    viewHome: document.getElementById("view-home"),
+    viewPlay: document.getElementById("view-play"),
+    viewResult: document.getElementById("view-result"),
+    viewStore: document.getElementById("view-store"),
+    viewData: document.getElementById("view-data"),
+    viewSettings: document.getElementById("view-settings"),
+    qCounter: document.getElementById("qCounter"),
+    qCat: document.getElementById("qCat"),
+    timerRingBox: document.getElementById("timerRingBox"),
+    timerProgress: document.getElementById("timerProgress"),
+    timerRing: document.getElementById("timerRing"),
+    questionStage: document.getElementById("questionStage"),
+    questionText: document.getElementById("questionText"),
+    optionsBox: document.getElementById("optionsBox"),
+    life50: document.getElementById("life50"),
+    lifeTime: document.getElementById("lifeTime"),
+    lifeSkip: document.getElementById("lifeSkip"),
+    feedbackBanner: document.getElementById("feedbackBanner"),
+    resIcon: document.getElementById("resIcon"),
+    resTitle: document.getElementById("resTitle"),
+    resSub: document.getElementById("resSub"),
+    resStreak: document.getElementById("resStreak"),
+    resBest: document.getElementById("resBest"),
+    resCoins: document.getElementById("resCoins"),
+    resExplain: document.getElementById("resExplain"),
+    themesGrid: document.getElementById("themesGrid"),
+    avatarsGrid: document.getElementById("avatarsGrid"),
+    customPhotoInput: document.getElementById("customPhotoInput"),
+    btnRemovePhoto: document.getElementById("btnRemovePhoto"),
+    searchQ: document.getElementById("searchQ"),
+    qList: document.getElementById("qList"),
+    inputName: document.getElementById("inputName"),
+    inputTime: document.getElementById("inputTime"),
+    toggleSfx: document.getElementById("toggleSfx"),
+    toggleVoice: document.getElementById("toggleVoice"),
+    toggleHaptics: document.getElementById("toggleHaptics"),
+    soundStatus: document.getElementById("soundStatus"),
+    pauseOverlay: document.getElementById("pauseOverlay"),
+    toast: document.getElementById("toast"),
+    confetti: document.getElementById("confetti")
+  };
+
+  const viewMap = {
+    home: els.viewHome,
+    play: els.viewPlay,
+    result: els.viewResult,
+    store: els.viewStore,
+    data: els.viewData,
+    settings: els.viewSettings
+  };
+
+  // Runtime state
+  let audioCtx = null;
+  let cachedArVoice = null;
+  let currentTab = "home";
+  let currentCat = "الكل";
+  let currentQ = null;
+  let askedIds = new Set();
+  let roundNumber = 0;
+  let roundCoins = 0;
+  let life50Used = false;
+  let locked = false;
+  let paused = false;
+
+  // High-precision timer handles
+  let timerRafId = null;
+  let totalMs = 15000;
+  let remainingMs = 15000;
+  let deadlineMs = 0;
+  let lastShownSec = 15;
+
+  // Pending timeout handles
+  let advanceTimerId = null;
+  let failTimerId = null;
+  let swapTimerId = null;
+  let toastTimerId = null;
+
+  // Confetti handle
+  let confettiRafId = null;
+  let confettiPieces = [];
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
+    } catch {
+      showToast("تعذّر حفظ البيانات: المساحة ممتلئة");
+      return false;
+    }
+  }
+
+  function saveDb() {
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      return true;
+    } catch {
+      showToast("تعذّر حفظ الأسئلة: المساحة ممتلئة");
+      return false;
+    }
+  }
+
+  function showToast(msg, duration = 2100) {
+    clearTimeout(toastTimerId);
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    toastTimerId = setTimeout(() => {
+      els.toast.classList.remove("show");
+    }, duration);
+  }
+
+  function pulseEl(el) {
+    el.classList.remove("pop");
+    requestAnimationFrame(() => el.classList.add("pop"));
+  }
+
+  function vibrate(pattern) {
+    if (!state.haptics) return;
+    try {
+      if (window.AndroidApp && typeof window.AndroidApp.vibrate === "function") {
+        const ms = Array.isArray(pattern) ? Number(pattern[0] || 20) : Number(pattern || 20);
+        window.AndroidApp.vibrate(Math.max(10, Math.min(250, ms)));
+        return;
+      }
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    } catch {}
+  }
+
+  // Audio engine
+  function unlockAudioOnce() {
+    try {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch {}
+  }
+  document.addEventListener("pointerdown", unlockAudioOnce, { passive: true });
+
+  function pickArabicVoice() {
+    try {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      cachedArVoice = voices.find(v => /^ar/i.test(v.lang)) || voices.find(v => /ar/i.test(v.lang)) || null;
+      return cachedArVoice;
+    } catch {
+      return null;
+    }
+  }
+
+  if ("speechSynthesis" in window) {
+    pickArabicVoice();
+    window.speechSynthesis.onvoiceschanged = pickArabicVoice;
+  }
+
+  function playTone(type) {
+    if (!state.sfx) return;
+    try {
+      unlockAudioOnce();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      let notes = [];
+      let wave = "triangle";
+      let step = 0.095;
+      let vol = 0.12;
+
+      if (type === "win") {
+        notes = [523.25, 659.25, 783.99, 1046.5];
+        wave = "triangle";
+      } else if (type === "levelup") {
+        notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+        wave = "triangle";
+        step = 0.08;
+      } else if (type === "lose") {
+        notes = [311.13, 246.94, 185.0];
+        wave = "sawtooth";
+        vol = 0.09;
+      } else if (type === "tick") {
+        notes = [880];
+        wave = "sine";
+        vol = 0.05;
+        step = 0.06;
+      } else if (type === "buy") {
+        notes = [659.25, 987.77];
+        wave = "sine";
+        step = 0.07;
+        vol = 0.1;
+      } else if (type === "lifeline") {
+        notes = [440, 554.37, 659.25];
+        wave = "sine";
+        step = 0.06;
+        vol = 0.09;
+      } else {
+        notes = [520];
+        wave = "sine";
+        vol = 0.05;
+        step = 0.04;
+      }
+
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const t0 = now + idx * step;
+        const dur = type === "tick" ? 0.07 : 0.22;
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      });
+    } catch {}
+  }
+
+  function speakArabic(text) {
+    if (!state.voice) return;
+    try {
+      if (window.AndroidApp && typeof window.AndroidApp.speak === "function") {
+        window.AndroidApp.speak(String(text));
+        return;
+      }
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-EG";
+      u.rate = 1.04;
+      const v = cachedArVoice || pickArabicVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  // DPR-aware single-loop confetti engine
+  const confettiCtx = els.confetti.getContext("2d");
+  let confettiW = window.innerWidth;
+  let confettiH = window.innerHeight;
+
+  function resizeConfettiCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    confettiW = window.innerWidth;
+    confettiH = window.innerHeight;
+    els.confetti.width = Math.round(confettiW * dpr);
+    els.confetti.height = Math.round(confettiH * dpr);
+    confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeConfettiCanvas();
+  window.addEventListener("resize", resizeConfettiCanvas, { passive: true });
+
+  function stopConfetti() {
+    if (confettiRafId) {
+      cancelAnimationFrame(confettiRafId);
+      confettiRafId = null;
+    }
+    confettiPieces.length = 0;
+    confettiCtx.clearRect(0, 0, confettiW, confettiH);
+  }
+
+  function spawnConfetti() {
+    if (prefersReducedMotion) return;
+    stopConfetti();
+    const palette = ["#22c55e", "#f59e0b", "#38bdf8", "#ec4899", "#facc15", "#ffffff"];
+    confettiPieces = Array.from({ length: 58 }, () => ({
+      x: Math.random() * confettiW,
+      y: -14 - Math.random() * 90,
+      w: 6 + Math.random() * 5,
+      h: 9 + Math.random() * 6,
+      vx: (Math.random() - 0.5) * 3.4,
+      vy: 2.6 + Math.random() * 3.4,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.22,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    }));
+
+    const startTime = performance.now();
+    let prevTime = startTime;
+
+    function tick(now) {
+      const dt = Math.min(34, now - prevTime) / 16.67;
+      prevTime = now;
+      const elapsed = now - startTime;
+      const alpha = elapsed > 1200 ? Math.max(0, 1 - (elapsed - 1200) / 550) : 1;
+
+      confettiCtx.clearRect(0, 0, confettiW, confettiH);
+      confettiCtx.globalAlpha = alpha;
+
+      let alive = 0;
+      for (let i = 0; i < confettiPieces.length; i++) {
+        const p = confettiPieces[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 0.085 * dt;
+        p.rot += p.vr * dt;
+        if (p.y < confettiH + 24) alive++;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      }
+
+      confettiCtx.globalAlpha = 1;
+      if (alive > 0 && elapsed < 1800) {
+        confettiRafId = requestAnimationFrame(tick);
+      } else {
+        stopConfetti();
+      }
+    }
+    confettiRafId = requestAnimationFrame(tick);
+  }
+
+  // Centralized timer cleanup so navigating/restarting never leaks callbacks
+  function stopTimerLoop() {
+    if (timerRafId) {
+      cancelAnimationFrame(timerRafId);
+      timerRafId = null;
+    }
+  }
+
+  function clearPendingActions() {
+    stopTimerLoop();
+    clearTimeout(advanceTimerId);
+    clearTimeout(failTimerId);
+    clearTimeout(swapTimerId);
+    advanceTimerId = null;
+    failTimerId = null;
+    swapTimerId = null;
+    paused = false;
+    els.pauseOverlay.classList.add("hidden");
+  }
+
+  function renderTimerFrame(msLeft, msTotal) {
+    const clampedLeft = Math.max(0, msLeft);
+    const ratio = Math.max(0, Math.min(1, clampedLeft / Math.max(1, msTotal)));
+    const offset = TIMER_CIRCUMFERENCE * (1 - ratio);
+    els.timerProgress.style.strokeDashoffset = offset.toFixed(2);
+
+    let color = "#16a34a";
+    if (ratio <= 0.25 || clampedLeft <= 3500) color = "#dc2626";
+    else if (ratio <= 0.5) color = "#f59e0b";
+    els.timerProgress.style.stroke = color;
+
+    const sec = Math.ceil(clampedLeft / 1000);
+    if (sec !== lastShownSec) {
+      if (sec < lastShownSec && sec > 0 && sec <= 3 && !paused && !locked) {
+        playTone("tick");
+        vibrate(18);
+      }
+      lastShownSec = sec;
+      els.timerRing.dataset.sec = String(sec);
+      els.timerRing.textContent = String(sec);
+      const urgent = sec <= 3 && sec > 0;
+      els.timerRing.classList.toggle("urgent", urgent);
+      els.timerRingBox.classList.toggle("urgent", urgent);
+    }
+  }
+
+  function startCountdown(durationMs, totalOverrideMs) {
+    stopTimerLoop();
+    remainingMs = Math.max(0, durationMs);
+    totalMs = Math.max(remainingMs, totalOverrideMs || remainingMs);
+    deadlineMs = performance.now() + remainingMs;
+    lastShownSec = -1;
+    renderTimerFrame(remainingMs, totalMs);
+
+    function step(now) {
+      if (paused || locked || currentTab !== "play") return;
+      remainingMs = deadlineMs - now;
+      if (remainingMs <= 0) {
+        remainingMs = 0;
+        renderTimerFrame(0, totalMs);
+        stopTimerLoop();
+        failGame("انتهى الوقت!");
+        return;
+      }
+      renderTimerFrame(remainingMs, totalMs);
+      timerRafId = requestAnimationFrame(step);
+    }
+    timerRafId = requestAnimationFrame(step);
+  }
+
+  function pauseGame() {
+    if (currentTab !== "play" || locked || paused) return;
+    paused = true;
+    remainingMs = Math.max(0, deadlineMs - performance.now());
+    stopTimerLoop();
+    els.pauseOverlay.classList.remove("hidden");
+  }
+
+  function resumeGame() {
+    if (!paused) return;
+    paused = false;
+    els.pauseOverlay.classList.add("hidden");
+    if (currentTab === "play" && !locked) {
+      startCountdown(remainingMs, totalMs);
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && currentTab === "play" && !locked && !paused) {
+      pauseGame();
+    }
+  });
+
+  function updateLifelineButtons() {
+    const disabledAll = locked || paused;
+    els.life50.disabled = disabledAll || life50Used || state.coins < 20;
+    els.lifeTime.disabled = disabledAll || state.coins < 25;
+    els.lifeSkip.disabled = disabledAll || state.coins < 30;
+  }
+
+  function applyTheme(animateStat) {
+    const themeObj = THEMES.find(t => t.id === state.theme) || THEMES[0];
+    document.body.className = themeObj.id === "default" ? "" : `theme-${themeObj.id}`;
+    els.metaThemeColor.setAttribute("content", themeObj.meta);
+    try {
+      if (window.AndroidApp && typeof window.AndroidApp.setThemeColor === "function") {
+        window.AndroidApp.setThemeColor(themeObj.meta);
+      }
+    } catch {}
+
+    if (state.customPhoto) {
+      els.topAvatar.innerHTML = `<img src="${escapeHtml(state.customPhoto)}" alt="صورة اللاعب" />`;
+      els.btnRemovePhoto.classList.remove("hidden");
     } else {
-      list.push({ id: i, category: base.cat, question_text: base.q, options: base.opts, correct_answer: base.ans, explanation: base.exp, time_limit: 15 });
+      els.topAvatar.textContent = state.avatar || "😎";
+      els.btnRemovePhoto.classList.add("hidden");
+    }
 
+    els.topName.textContent = state.name || "لاعب فردي";
+    const level = Math.floor(state.xp / 100) + 1;
+    const xpPct = state.xp % 100;
+    els.topLevel.textContent = `المستوى ${level}`;
+    els.xpFill.style.width = `${xpPct}%`;
+
+    els.topCoins.textContent = `🪙 ${state.coins}`;
+    els.topStreak.textContent = `🔥 ${state.streak}`;
+    if (animateStat === "win") {
+      pulseEl(els.topCoins);
+      pulseEl(els.topStreak);
+    } else if (animateStat === "coins") {
+      pulseEl(els.topCoins);
+    }
+
+    els.homeBestStreak.textContent = String(state.bestStreak || 0);
+    els.homeCorrect.textContent = String(state.totalCorrect || 0);
+    const acc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+    els.homeAccuracy.textContent = `${acc}%`;
+    els.dbCountText.textContent = `إجمالي الأسئلة المتاحة: ${db.length} سؤال متنوع`;
+  }
+
+  function switchTab(tab) {
+    if (currentTab === "play" && tab !== "play") {
+      clearPendingActions();
+      stopConfetti();
+    }
+    currentTab = tab;
+
+    Object.entries(viewMap).forEach(([id, section]) => {
+      const active = id === tab;
+      section.classList.toggle("hidden", !active);
+      if (active) {
+        section.classList.remove("view-enter");
+        requestAnimationFrame(() => section.classList.add("view-enter"));
+      }
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.tab === tab);
+    });
+
+    if (tab === "store") renderStore();
+    if (tab === "data") renderDbList();
+    if (tab === "settings") {
+      els.inputName.value = state.name;
+      els.inputTime.value = state.timeLimit;
+      els.toggleSfx.checked = state.sfx !== false;
+      els.toggleVoice.checked = state.voice !== false;
+      els.toggleHaptics.checked = state.haptics !== false;
+      els.soundStatus.textContent = "";
     }
   }
-  return list;
-}
 
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+  function renderCategories() {
+    const counts = new Map();
+    db.forEach(q => counts.set(q.category, (counts.get(q.category) || 0) + 1));
+    const cats = ["الكل", ...Array.from(counts.keys())];
+    if (!cats.includes(currentCat)) currentCat = "الكل";
+
+    els.homeCategories.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    cats.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `chip ${currentCat === c ? "active" : ""}`;
+      const n = c === "الكل" ? db.length : counts.get(c);
+      btn.textContent = `${c} (${n})`;
+      btn.onclick = () => {
+        if (currentCat === c) return;
+        currentCat = c;
+        playTone("click");
+        renderCategories();
+      };
+      frag.appendChild(btn);
+    });
+    els.homeCategories.appendChild(frag);
   }
-  return a;
-}
 
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-  name: "لاعب فردي",
-  avatar: "😎",
-  customPhoto: "",
-  theme: "default",
-  ownedThemes: ["default"],
-  ownedAvatars: ["😎", "🧠"],
-  coins: 100,
-  streak: 0,
-  bestStreak: 0,
-  xp: 0,
-  timeLimit: 15
-};
-
-let db = JSON.parse(localStorage.getItem(DB_KEY) || "null");
-if (!Array.isArray(db) || db.length === 0) {
-  db = build200Questions();
-  localStorage.setItem(DB_KEY, JSON.stringify(db));
-}
-
-let audioCtx = null;
-let audioUnlocked = false;
-let currentCat = "الكل";
-let currentQ = null;
-let askedIds = new Set();
-let timerId = null;
-let remainingSec = 15;
-let locked = false;
-
-function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-function saveDb() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-
-function unlockAudioOnce() {
-  try {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
+  function pickQuestion() {
+    const pool = currentCat === "الكل" ? db : db.filter(x => x.category === currentCat);
+    let avail = pool.filter(x => !askedIds.has(x.id));
+    if (avail.length === 0) {
+      askedIds.clear();
+      avail = pool.length ? pool : db;
     }
-    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-    audioUnlocked = true;
-  } catch (e) {}
-}
-document.addEventListener("pointerdown", unlockAudioOnce, { passive: true });
+    return avail[Math.floor(Math.random() * avail.length)];
+  }
 
-function playTone(type) {
-  try {
+  function startGame() {
     unlockAudioOnce();
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime;
-    const notes = type === "win" ? [523.25, 659.25, 783.99, 1046.5] : [311.13, 233.08, 174.61];
-    notes.forEach((freq, idx) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type === "win" ? "triangle" : "sawtooth";
-      osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-      gain.gain.setValueAtTime(0.14, now + idx * 0.11);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.24);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now + idx * 0.11); osc.stop(now + idx * 0.11 + 0.25);
-    });
-  } catch (e) {}
-}
-
-function speakArabic(text) {
-  try {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ar-EG";
-    u.rate = 1.02;
-    const voices = window.speechSynthesis.getVoices() || [];
-    const ar = voices.find(v => /ar/i.test(v.lang));
-    if (ar) u.voice = ar;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
-}
-
-function spawnConfetti() {
-  const canvas = document.getElementById("confetti");
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const pieces = Array.from({ length: 65 }, () => ({
-    x: Math.random() * canvas.width,
-    y: -20 - Math.random() * 120,
-    w: 6 + Math.random() * 6,
-    h: 10 + Math.random() * 8,
-    vy: 3 + Math.random() * 4,
-    vx: (Math.random() - 0.5) * 3,
-    color: ["#22c55e", "#f59e0b", "#3b82f6", "#ec4899", "#a855f7"][Math.floor(Math.random() * 5)]
-  }));
-  let frames = 0;
-  function tick() {
-    frames++;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x, p.y, p.w, p.h);
-    });
-    if (frames < 95) requestAnimationFrame(tick);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  tick();
-}
-
-function applyTheme() {
-  document.body.className = state.theme === "default" ? "" : `theme-${state.theme}`;
-  const avEl = document.getElementById("topAvatar");
-  if (state.customPhoto) {
-    avEl.innerHTML = `<img src="${state.customPhoto}" alt="avatar" />`;
-  } else {
-    avEl.textContent = state.avatar || "😎";
-  }
-  document.getElementById("topName").textContent = state.name || "لاعب فردي";
-  const level = Math.floor(state.xp / 100) + 1;
-  document.getElementById("topLevel").textContent = `المستوى ${level}`;
-  document.getElementById("topCoins").textContent = `🪙 ${state.coins}`;
-  document.getElementById("topStreak").textContent = `🔥 ${state.streak}`;
-  document.getElementById("dbCountText").textContent = `إجمالي الأسئلة المتاحة: ${db.length} سؤال`;
-}
-
-function switchTab(tab) {
-  ["home", "play", "result", "store", "data", "settings"].forEach(id => {
-    document.getElementById(`view-${id}`).classList.toggle("hidden", id !== tab);
-  });
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  if (tab === "store") renderStore();
-  if (tab === "data") renderDbList();
-  if (tab === "settings") {
-    document.getElementById("inputName").value = state.name;
-    document.getElementById("inputTime").value = state.timeLimit;
-  }
-}
-
-function renderCategories() {
-  const cats = ["الكل", ...Array.from(new Set(db.map(x => x.category)))];
-  const box = document.getElementById("homeCategories");
-  box.innerHTML = "";
-  cats.forEach(c => {
-    const btn = document.createElement("button");
-    btn.className = `chip ${currentCat === c ? "active" : ""}`;
-    btn.textContent = c;
-    btn.onclick = () => { currentCat = c; renderCategories(); };
-    box.appendChild(btn);
-  });
-}
-
-function pickQuestion() {
-  const pool = currentCat === "الكل" ? db : db.filter(x => x.category === currentCat);
-  let avail = pool.filter(x => !askedIds.has(x.id));
-  if (avail.length === 0) { askedIds.clear(); avail = pool.length ? pool : db; }
-  return avail[Math.floor(Math.random() * avail.length)];
-}
-
-function startGame() {
-  unlockAudioOnce();
-  state.streak = 0;
-  askedIds.clear();
-  saveState();
-  applyTheme();
-  switchTab("play");
-  nextQuestion();
-}
-
-function nextQuestion() {
-  clearInterval(timerId);
-  locked = false;
-  currentQ = pickQuestion();
-  askedIds.add(currentQ.id);
-  document.getElementById("feedbackBanner").className = "banner";
-  document.getElementById("feedbackBanner").textContent = "";
-  document.getElementById("qCounter").textContent = `سؤال #${currentQ.id}`;
-  document.getElementById("qCat").textContent = currentQ.category;
-  document.getElementById("questionText").textContent = currentQ.question_text;
-
-  const box = document.getElementById("optionsBox");
-  box.innerHTML = "";
-  shuffle(currentQ.options).forEach(opt => {
-    const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    btn.textContent = opt;
-    btn.onclick = () => handleAnswer(opt, btn);
-    box.appendChild(btn);
-  });
-
-  remainingSec = Number(currentQ.time_limit || state.timeLimit || 15);
-  updateTimerUi(remainingSec, remainingSec);
-  const total = remainingSec;
-  timerId = setInterval(() => {
-    remainingSec--;
-    updateTimerUi(remainingSec, total);
-    if (remainingSec <= 0) {
-      clearInterval(timerId);
-      failGame("انتهى الوقت!");
-    }
-  }, 1000);
-}
-
-function updateTimerUi(sec, total) {
-  const ring = document.getElementById("timerRing");
-  ring.dataset.sec = Math.max(0, sec);
-  const pct = Math.max(0, (sec / Math.max(1, total)) * 100);
-  ring.style.setProperty("--pct", `${pct}%`);
-}
-
-function handleAnswer(chosen, btn) {
-  if (locked) return;
-  locked = true;
-  clearInterval(timerId);
-
-  if (chosen === currentQ.correct_answer) {
-    btn.classList.add("correct");
-    state.streak++;
-    state.bestStreak = Math.max(state.bestStreak, state.streak);
-    state.coins += 15;
-    state.xp += 25;
+    clearPendingActions();
+    stopConfetti();
+    state.streak = 0;
+    roundNumber = 0;
+    roundCoins = 0;
+    askedIds.clear();
     saveState();
     applyTheme();
-    playTone("win");
-    spawnConfetti();
-    speakArabic("مبروك يا برو");
-    const banner = document.getElementById("feedbackBanner");
-    banner.className = "banner win";
-    banner.textContent = "مبروك يا برو! (+15 عملة) جاري الانتقال للسؤال التالي...";
-    setTimeout(() => {
-      if (!document.getElementById("view-play").classList.contains("hidden")) {
-        nextQuestion();
-      }
-    }, 2200);
-  } else {
-    btn.classList.add("wrong");
-    failGame("إجابة خاطئة!");
+    switchTab("play");
+    nextQuestion(true);
   }
-}
 
-function failGame(reason) {
-  locked = true;
-  clearInterval(timerId);
-  const card = document.getElementById("view-play");
-  card.classList.remove("shake");
-  void card.offsetWidth;
-  card.classList.add("shake");
-  playTone("lose");
-  speakArabic("خسرت يا مان حاول تاني");
+  function renderQuestionNow() {
+    locked = false;
+    life50Used = false;
+    roundNumber++;
+    currentQ = pickQuestion();
+    askedIds.add(currentQ.id);
 
-  const banner = document.getElementById("feedbackBanner");
-  banner.className = "banner lose";
-  banner.textContent = "خسرت يا مان حاول تاني";
+    els.feedbackBanner.className = "banner";
+    els.feedbackBanner.innerHTML = "";
+    els.qCounter.textContent = `سؤال ${roundNumber}`;
+    els.qCat.textContent = currentQ.category;
+    els.questionText.textContent = currentQ.question_text;
 
-  setTimeout(() => {
-    document.getElementById("resTitle").textContent = "خسرت يا مان حاول تاني";
-    document.getElementById("resSub").textContent = `${reason} — سلسلة إجاباتك المتتالية: ${state.streak}`;
-    document.getElementById("resExplain").textContent = `الإجابة الصحيحة: ${currentQ.correct_answer}${currentQ.explanation ? " — " + currentQ.explanation : ""}`;
-    switchTab("result");
-  }, 1100);
-}
+    els.optionsBox.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    const shuffledOpts = shuffle(currentQ.options);
+    shuffledOpts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.dataset.answer = opt;
 
-document.getElementById("life50").onclick = () => {
-  if (locked || state.coins < 20) return;
-  state.coins -= 20; saveState(); applyTheme();
-  const btns = Array.from(document.querySelectorAll(".opt-btn"));
-  const wrongBtn = btns.find(b => b.textContent !== currentQ.correct_answer);
-  if (wrongBtn) wrongBtn.style.visibility = "hidden";
-};
-document.getElementById("lifeTime").onclick = () => {
-  if (locked || state.coins < 25) return;
-  state.coins -= 25; saveState(); applyTheme();
-  remainingSec += 10;
-  updateTimerUi(remainingSec, remainingSec);
-};
-document.getElementById("lifeSkip").onclick = () => {
-  if (locked || state.coins < 30) return;
-  state.coins -= 30; saveState(); applyTheme();
-  nextQuestion();
-};
+      const keyHint = document.createElement("span");
+      keyHint.className = "opt-key";
+      keyHint.textContent = String(i + 1);
 
-function renderStore() {
-  const tg = document.getElementById("themesGrid");
-  tg.innerHTML = "";
-  THEMES.forEach(t => {
-    const owned = state.ownedThemes.includes(t.id);
-    const active = state.theme === t.id;
-    const div = document.createElement("div");
-    div.className = "store-item";
-    div.innerHTML = `
-      <div class="theme-preview" style="background:${t.grad}"></div>
-      <div style="font-weight:800; margin-bottom:6px;">${t.name}</div>
-      <button class="btn ${active ? "btn-secondary" : "btn-primary"} btn-sm" style="width:100%">
-        ${active ? "مفعّلة" : owned ? "تفعيل" : `شراء (${t.price})`}
-      </button>
-    `;
-    div.querySelector("button").onclick = () => {
-      if (owned) { state.theme = t.id; saveState(); applyTheme(); renderStore(); }
-      else if (state.coins >= t.price) {
-        state.coins -= t.price; state.ownedThemes.push(t.id); state.theme = t.id;
-        saveState(); applyTheme(); renderStore();
+      const label = document.createElement("span");
+      label.textContent = opt;
+
+      btn.appendChild(keyHint);
+      btn.appendChild(label);
+      btn.onclick = () => handleAnswer(opt, btn);
+      frag.appendChild(btn);
+    });
+    els.optionsBox.appendChild(frag);
+
+    const sec = Math.max(5, Math.min(60, Number(state.timeLimit || currentQ.time_limit || 15)));
+    updateLifelineButtons();
+    els.questionStage.classList.remove("swap-out");
+    startCountdown(sec * 1000, sec * 1000);
+  }
+
+  function nextQuestion(immediate = false) {
+    clearTimeout(advanceTimerId);
+    clearTimeout(swapTimerId);
+    if (immediate || prefersReducedMotion) {
+      renderQuestionNow();
+      return;
+    }
+    els.questionStage.classList.add("swap-out");
+    swapTimerId = setTimeout(() => {
+      if (currentTab === "play") renderQuestionNow();
+    }, 170);
+  }
+
+  function handleAnswer(chosen, btn) {
+    if (locked || paused) return;
+    locked = true;
+    stopTimerLoop();
+    updateLifelineButtons();
+
+    const allBtns = Array.from(els.optionsBox.querySelectorAll(".opt-btn"));
+    allBtns.forEach(b => { b.disabled = true; });
+
+    state.totalAnswered = (state.totalAnswered || 0) + 1;
+
+    if (chosen === currentQ.correct_answer) {
+      const prevLevel = Math.floor(state.xp / 100) + 1;
+      btn.classList.add("correct");
+      allBtns.forEach(b => { if (b !== btn) b.classList.add("dimmed"); });
+
+      state.streak++;
+      state.totalCorrect = (state.totalCorrect || 0) + 1;
+      state.bestStreak = Math.max(state.bestStreak || 0, state.streak);
+      state.coins += 15;
+      roundCoins += 15;
+      state.xp += 25;
+      const newLevel = Math.floor(state.xp / 100) + 1;
+
+      saveState();
+      applyTheme("win");
+      vibrate([24, 30, 24]);
+      playTone(newLevel > prevLevel ? "levelup" : "win");
+      spawnConfetti();
+      speakArabic("مبروك يا برو");
+
+      const levelNote = newLevel > prevLevel ? ` 🎉 وصلت للمستوى ${newLevel}!` : "";
+      els.feedbackBanner.className = "banner win";
+      els.feedbackBanner.innerHTML = `
+        <span>مبروك يا برو! (+15 عملة)${escapeHtml(levelNote)}</span>
+        <button class="banner-next-btn" id="btnNextNow" type="button">التالي ←</button>
+        <div class="banner-progress" id="bannerProg"></div>
+      `;
+
+      const prog = document.getElementById("bannerProg");
+      if (prog && !prefersReducedMotion) {
+        prog.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], {
+          duration: AUTO_NEXT_MS,
+          easing: "linear",
+          fill: "forwards"
+        });
       }
-    };
-    tg.appendChild(div);
-  });
 
-  const ag = document.getElementById("avatarsGrid");
-  ag.innerHTML = "";
-  AVATARS.forEach(a => {
-    const owned = state.ownedAvatars.includes(a.icon);
-    const active = !state.customPhoto && state.avatar === a.icon;
-    const btn = document.createElement("button");
-    btn.className = `av-opt ${active ? "active" : ""}`;
-    btn.innerHTML = `${a.icon}<div style="font-size:10px; font-weight:700;">${owned ? "✓" : a.price}</div>`;
-    btn.onclick = () => {
-      if (owned) { state.customPhoto = ""; state.avatar = a.icon; saveState(); applyTheme(); renderStore(); }
-      else if (state.coins >= a.price) {
-        state.coins -= a.price; state.ownedAvatars.push(a.icon); state.customPhoto = ""; state.avatar = a.icon;
-        saveState(); applyTheme(); renderStore();
+      const nextBtn = document.getElementById("btnNextNow");
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          clearTimeout(advanceTimerId);
+          if (currentTab === "play") nextQuestion(false);
+        };
       }
-    };
-    ag.appendChild(btn);
-  });
-}
 
-document.getElementById("customPhotoInput").onchange = (e) => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => { state.customPhoto = String(reader.result); saveState(); applyTheme(); renderStore(); };
-  reader.readAsDataURL(file);
-};
+      advanceTimerId = setTimeout(() => {
+        if (currentTab === "play") nextQuestion(false);
+      }, AUTO_NEXT_MS);
+    } else {
+      saveState();
+      applyTheme();
+      btn.classList.add("wrong");
+      const rightBtn = allBtns.find(b => b.dataset.answer === currentQ.correct_answer);
+      if (rightBtn) rightBtn.classList.add("reveal");
+      failGame("إجابة خاطئة!");
+    }
+  }
 
-function renderDbList() {
-  const q = (document.getElementById("searchQ").value || "").trim().toLowerCase();
-  const list = document.getElementById("qList");
-  const rows = db.filter(x => !q || x.question_text.toLowerCase().includes(q) || x.category.toLowerCase().includes(q)).slice(0, 50);
-  list.innerHTML = rows.map(x => `
-    <div class="q-item">
-      <div><strong>#${x.id} [${x.category}]:</strong> ${x.question_text}</div>
-      <div style="color:#16a34a; font-weight:700; margin-top:4px;">الإجابة: ${x.correct_answer}</div>
-    </div>
-  `).join("");
-}
+  function failGame(reason) {
+    locked = true;
+    stopTimerLoop();
+    updateLifelineButtons();
 
-document.getElementById("searchQ").oninput = renderDbList;
-document.getElementById("btnAddQ").onclick = () => {
-  const cat = document.getElementById("newCat").value.trim() || "عام";
-  const qText = document.getElementById("newQ").value.trim();
-  const o1 = document.getElementById("newO1").value.trim();
-  const o2 = document.getElementById("newO2").value.trim();
-  const o3 = document.getElementById("newO3").value.trim();
-  const ans = document.getElementById("newAns").value.trim();
-  const exp = document.getElementById("newExp").value.trim();
-  if (!qText || !o1 || !o2 || !ans) return;
-  const nextId = db.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
-  db.unshift({ id: nextId, category: cat, question_text: qText, options: [o1, o2, o3 || ans], correct_answer: ans, explanation: exp, time_limit: state.timeLimit });
-  saveDb(); renderCategories(); renderDbList(); applyTheme();
-  document.getElementById("newQ").value = "";
-};
+    const allBtns = Array.from(els.optionsBox.querySelectorAll(".opt-btn"));
+    allBtns.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.answer === currentQ.correct_answer) b.classList.add("reveal");
+    });
 
-function downloadFile(name, content, mime) {
-  const blob = new Blob([content], { type: mime });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-}
-document.getElementById("btnExportJson").onclick = () => downloadFile("questions.json", JSON.stringify(db, null, 2), "application/json");
-document.getElementById("btnExportCsv").onclick = () => {
-  const header = "id,category,question_text,option_1,option_2,option_3,correct_answer,explanation\n";
-  const rows = db.map(x => [x.id, x.category, x.question_text, x.options[0]||"", x.options[1]||"", x.options[2]||"", x.correct_answer, x.explanation||""].map(v => `"${String(v).replace(/"/g,'""')}"`).join(","));
-  downloadFile("questions.csv", header + rows.join("\n"), "text/csv;charset=utf-8");
-};
-document.getElementById("importJsonInput").onchange = (e) => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const parsed = JSON.parse(String(r.result));
-      if (Array.isArray(parsed) && parsed.length) { db = parsed; saveDb(); renderCategories(); renderDbList(); applyTheme(); }
-    } catch (err) {}
+    if (reason === "انتهى الوقت!") {
+      state.totalAnswered = (state.totalAnswered || 0) + 1;
+      saveState();
+      applyTheme();
+    }
+
+    els.viewPlay.classList.remove("shake");
+    requestAnimationFrame(() => els.viewPlay.classList.add("shake"));
+
+    vibrate([60, 40, 80]);
+    playTone("lose");
+    speakArabic("خسرت يا مان حاول تاني");
+
+    els.feedbackBanner.className = "banner lose";
+    els.feedbackBanner.textContent = `${reason} — خسرت يا مان حاول تاني`;
+
+    clearTimeout(failTimerId);
+    failTimerId = setTimeout(() => {
+      if (currentTab !== "play") return;
+      els.resIcon.textContent = state.streak >= 5 ? "🔥" : "😅";
+      els.resTitle.textContent = "خسرت يا مان حاول تاني";
+      els.resSub.textContent = reason;
+      els.resStreak.textContent = String(state.streak);
+      els.resBest.textContent = String(state.bestStreak || 0);
+      els.resCoins.textContent = `+${roundCoins}`;
+      els.resExplain.textContent = `الإجابة الصحيحة: ${currentQ.correct_answer}${currentQ.explanation ? " — " + currentQ.explanation : ""}`;
+      switchTab("result");
+    }, LOSE_DELAY_MS);
+  }
+
+  // Lifelines with proper guards & instant feedback
+  els.life50.onclick = () => {
+    if (locked || paused) return;
+    if (life50Used) return showToast("تم استخدام حذف خيار لهذا السؤال");
+    if (state.coins < 20) return showToast("تحتاج 20 عملة لاستخدام حذف خيار");
+    const wrongBtns = Array.from(els.optionsBox.querySelectorAll(".opt-btn"))
+      .filter(b => b.dataset.answer !== currentQ.correct_answer && !b.classList.contains("eliminated"));
+    if (!wrongBtns.length) return;
+    state.coins -= 20;
+    life50Used = true;
+    saveState();
+    applyTheme("coins");
+    wrongBtns[Math.floor(Math.random() * wrongBtns.length)].classList.add("eliminated");
+    playTone("lifeline");
+    vibrate(20);
+    updateLifelineButtons();
+    showToast("تم حذف خيار خاطئ!");
   };
-  r.readAsText(f);
-};
-document.getElementById("btnResetDb").onclick = () => { db = build200Questions(); saveDb(); renderCategories(); renderDbList(); applyTheme(); };
 
-document.getElementById("btnSaveSettings").onclick = () => {
-  state.name = document.getElementById("inputName").value.trim() || "لاعب فردي";
-  state.timeLimit = Math.max(5, Math.min(60, Number(document.getElementById("inputTime").value) || 15));
-  saveState(); applyTheme();
-  document.getElementById("soundStatus").textContent = "تم حفظ الإعدادات.";
-};
-document.getElementById("btnTestSound").onclick = () => {
-  playTone("win");
-  speakArabic("مبروك يا برو");
-  document.getElementById("soundStatus").textContent = "تم تشغيل اختبار الصوت والنطق العربي.";
-};
+  els.lifeTime.onclick = () => {
+    if (locked || paused) return;
+    if (state.coins < 25) return showToast("تحتاج 25 عملة لإضافة وقت");
+    state.coins -= 25;
+    saveState();
+    applyTheme("coins");
+    const newLeft = Math.max(0, deadlineMs - performance.now()) + 10000;
+    const newTotal = Math.max(totalMs, newLeft);
+    startCountdown(newLeft, newTotal);
+    playTone("lifeline");
+    vibrate(20);
+    updateLifelineButtons();
+    showToast("تمت إضافة +10 ثوانٍ!");
+  };
 
-document.getElementById("btnStart").onclick = startGame;
-document.getElementById("btnRetry").onclick = startGame;
-document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+  els.lifeSkip.onclick = () => {
+    if (locked || paused) return;
+    if (state.coins < 30) return showToast("تحتاج 30 عملة للتخطي");
+    state.coins -= 30;
+    saveState();
+    applyTheme("coins");
+    playTone("lifeline");
+    vibrate(20);
+    showToast("تم تخطي السؤال!");
+    nextQuestion(false);
+  };
 
-applyTheme();
-renderCategories();
+  // Store rendering (XSS-safe)
+  function renderStore() {
+    els.themesGrid.innerHTML = "";
+    const themeFrag = document.createDocumentFragment();
+    THEMES.forEach(t => {
+      const owned = state.ownedThemes.includes(t.id);
+      const active = state.theme === t.id;
+      const div = document.createElement("div");
+      div.className = `store-item ${active ? "active-item" : ""}`;
+
+      const prev = document.createElement("div");
+      prev.className = "theme-preview";
+      prev.style.background = t.grad;
+
+      const title = document.createElement("div");
+      title.style.cssText = "font-weight:800; margin-bottom:6px; font-size:14px;";
+      title.textContent = t.name;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `btn ${active ? "btn-secondary" : "btn-primary"} btn-sm`;
+      btn.style.width = "100%";
+      btn.textContent = active ? "مفعّلة ✓" : owned ? "تفعيل" : `شراء (${t.price})`;
+      btn.onclick = () => {
+        if (active) return;
+        if (owned) {
+          state.theme = t.id;
+          playTone("click");
+          showToast(`تم تفعيل خلفية ${t.name}`);
+        } else if (state.coins >= t.price) {
+          state.coins -= t.price;
+          state.ownedThemes.push(t.id);
+          state.theme = t.id;
+          playTone("buy");
+          vibrate(25);
+          showToast(`مبروك! اشتريت خلفية ${t.name}`);
+        } else {
+          showToast(`تحتاج ${t.price - state.coins} عملة إضافية`);
+          return;
+        }
+        saveState();
+        applyTheme("coins");
+        renderStore();
+      };
+
+      div.appendChild(prev);
+      div.appendChild(title);
+      div.appendChild(btn);
+      themeFrag.appendChild(div);
+    });
+    els.themesGrid.appendChild(themeFrag);
+
+    els.avatarsGrid.innerHTML = "";
+    const avFrag = document.createDocumentFragment();
+    AVATARS.forEach(a => {
+      const owned = state.ownedAvatars.includes(a.icon);
+      const active = !state.customPhoto && state.avatar === a.icon;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `av-opt ${active ? "active" : ""}`;
+      btn.innerHTML = `${escapeHtml(a.icon)}<div style="font-size:10px; font-weight:800; color:var(--muted);">${owned ? "✓" : a.price}</div>`;
+      btn.onclick = () => {
+        if (owned) {
+          state.customPhoto = "";
+          state.avatar = a.icon;
+          playTone("click");
+          showToast("تم تغيير الصورة الشخصية");
+        } else if (state.coins >= a.price) {
+          state.coins -= a.price;
+          state.ownedAvatars.push(a.icon);
+          state.customPhoto = "";
+          state.avatar = a.icon;
+          playTone("buy");
+          vibrate(25);
+          showToast("تم شراء الصورة الشخصية!");
+        } else {
+          showToast(`تحتاج ${a.price - state.coins} عملة إضافية`);
+          return;
+        }
+        saveState();
+        applyTheme("coins");
+        renderStore();
+      };
+      avFrag.appendChild(btn);
+    });
+    els.avatarsGrid.appendChild(avFrag);
+  }
+
+  // Compress uploaded photo to 160x160 JPEG so localStorage never overflows
+  els.customPhotoInput.onchange = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("يرجى اختيار ملف صورة صالح");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 160;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        state.customPhoto = canvas.toDataURL("image/jpeg", 0.82);
+        if (saveState()) {
+          applyTheme();
+          renderStore();
+          showToast("تم تحديث صورتك الشخصية!");
+        }
+      };
+      img.onerror = () => showToast("تعذّرت قراءة الصورة");
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  };
+
+  els.btnRemovePhoto.onclick = () => {
+    state.customPhoto = "";
+    saveState();
+    applyTheme();
+    renderStore();
+    showToast("تمت إزالة الصورة المخصصة");
+  };
+
+  // Hidden DB / Admin view (kept hidden by default)
+  function renderDbList() {
+    const q = (els.searchQ.value || "").trim().toLowerCase();
+    const rows = db.filter(x =>
+      !q ||
+      String(x.question_text || "").toLowerCase().includes(q) ||
+      String(x.category || "").toLowerCase().includes(q)
+    ).slice(0, 60);
+
+    els.qList.innerHTML = rows.map(x => `
+      <div class="q-item">
+        <div><strong>#${escapeHtml(x.id)} [${escapeHtml(x.category)}]:</strong> ${escapeHtml(x.question_text)}</div>
+        <div style="color:#16a34a; font-weight:800; margin-top:4px;">الإجابة: ${escapeHtml(x.correct_answer)}</div>
+      </div>
+    `).join("");
+  }
+
+  els.searchQ.oninput = renderDbList;
+
+  document.getElementById("btnAddQ").onclick = () => {
+    const cat = document.getElementById("newCat").value.trim() || "عام";
+    const qText = document.getElementById("newQ").value.trim();
+    const o1 = document.getElementById("newO1").value.trim();
+    const o2 = document.getElementById("newO2").value.trim();
+    const o3 = document.getElementById("newO3").value.trim();
+    const ans = document.getElementById("newAns").value.trim();
+    const exp = document.getElementById("newExp").value.trim();
+    if (!qText || !o1 || !o2 || !ans) {
+      showToast("يرجى تعبئة السؤال وخيارين والإجابة الصحيحة");
+      return;
+    }
+    const opts = [o1, o2, o3 || ans].filter((v, i, arr) => v && arr.indexOf(v) === i);
+    if (!opts.includes(ans)) opts[opts.length - 1] = ans;
+    const nextId = db.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+    db.unshift({ id: nextId, category: cat, question_text: qText, options: opts, correct_answer: ans, explanation: exp, time_limit: state.timeLimit });
+    saveDb();
+    renderCategories();
+    renderDbList();
+    applyTheme();
+    document.getElementById("newQ").value = "";
+    showToast("تم حفظ السؤال الجديد!");
+  };
+
+  function downloadFile(name, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  document.getElementById("btnExportJson").onclick = () => {
+    downloadFile("questions.json", JSON.stringify(db, null, 2), "application/json");
+  };
+
+  document.getElementById("btnExportCsv").onclick = () => {
+    const header = "id,category,question_text,option_1,option_2,option_3,correct_answer,explanation\n";
+    const rows = db.map(x => [
+      x.id, x.category, x.question_text,
+      x.options[0] || "", x.options[1] || "", x.options[2] || "",
+      x.correct_answer, x.explanation || ""
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    downloadFile("questions.csv", header + rows.join("\n"), "text/csv;charset=utf-8");
+  };
+
+  document.getElementById("importJsonInput").onchange = (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const parsed = safeJsonParse(String(r.result), null);
+      if (Array.isArray(parsed) && parsed.length) {
+        db = parsed;
+        saveDb();
+        renderCategories();
+        renderDbList();
+        applyTheme();
+        showToast(`تم استيراد ${db.length} سؤال`);
+      } else {
+        showToast("ملف JSON غير صالح");
+      }
+    };
+    r.readAsText(f);
+    e.target.value = "";
+  };
+
+  document.getElementById("btnResetDb").onclick = () => {
+    db = build200Questions();
+    saveDb();
+    renderCategories();
+    renderDbList();
+    applyTheme();
+    showToast("تمت استعادة 200 سؤال متنوع!");
+  };
+
+  // Settings
+  document.getElementById("btnSaveSettings").onclick = () => {
+    state.name = els.inputName.value.trim().slice(0, 24) || "لاعب فردي";
+    state.timeLimit = Math.max(5, Math.min(60, Math.round(Number(els.inputTime.value) || 15)));
+    state.sfx = els.toggleSfx.checked;
+    state.voice = els.toggleVoice.checked;
+    state.haptics = els.toggleHaptics.checked;
+    els.inputTime.value = String(state.timeLimit);
+    saveState();
+    applyTheme();
+    playTone("click");
+    els.soundStatus.textContent = "تم حفظ الإعدادات بنجاح.";
+    showToast("تم حفظ الإعدادات!");
+  };
+
+  els.toggleSfx.onchange = () => { state.sfx = els.toggleSfx.checked; saveState(); if (state.sfx) playTone("click"); };
+  els.toggleVoice.onchange = () => { state.voice = els.toggleVoice.checked; saveState(); };
+  els.toggleHaptics.onchange = () => { state.haptics = els.toggleHaptics.checked; saveState(); if (state.haptics) vibrate(20); };
+
+  document.getElementById("btnTestSound").onclick = () => {
+    state.sfx = els.toggleSfx.checked;
+    state.voice = els.toggleVoice.checked;
+    playTone("win");
+    speakArabic("مبروك يا برو");
+    els.soundStatus.textContent = "تم تشغيل اختبار الصوت والنطق العربي.";
+  };
+
+  // Wire navigation & controls
+  document.getElementById("btnStart").onclick = startGame;
+  document.getElementById("btnRetry").onclick = startGame;
+  document.getElementById("btnResultHome").onclick = () => switchTab("home");
+  document.getElementById("btnBackHome").onclick = () => switchTab("home");
+  document.getElementById("btnPause").onclick = pauseGame;
+  document.getElementById("btnResume").onclick = resumeGame;
+  document.getElementById("btnPauseHome").onclick = () => switchTab("home");
+
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.onclick = () => {
+      playTone("click");
+      switchTab(b.dataset.tab);
+    };
+  });
+
+  // Smooth keyboard support for desktop play
+  document.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+
+    if (currentTab === "play") {
+      if (e.key === "Escape") {
+        if (paused) resumeGame();
+        else pauseGame();
+        return;
+      }
+      if (paused) return;
+      if (locked && (e.key === "Enter" || e.key === " ")) {
+        const nextBtn = document.getElementById("btnNextNow");
+        if (nextBtn) { e.preventDefault(); nextBtn.click(); }
+        return;
+      }
+      const idx = ["1", "2", "3", "4"].indexOf(e.key);
+      if (idx !== -1) {
+        const btns = Array.from(els.optionsBox.querySelectorAll(".opt-btn"));
+        const target = btns[idx];
+        if (target && !target.disabled && !target.classList.contains("eliminated")) {
+          e.preventDefault();
+          target.click();
+        }
+      }
+    } else if (currentTab === "home" && e.key === "Enter") {
+      e.preventDefault();
+      startGame();
+    } else if (currentTab === "result" && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      startGame();
+    }
+  });
+
+  // Register lightweight network-first Service Worker for fast offline loads
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }, { once: true });
+  }
+
+  // Native Android back button handler (returns "handled" or "exit")
+  window.__handleBackPress = () => {
+    if (paused) {
+      resumeGame();
+      return "handled";
+    }
+    if (currentTab === "play") {
+      pauseGame();
+      return "handled";
+    }
+    if (currentTab !== "home") {
+      switchTab("home");
+      return "handled";
+    }
+    return "exit";
+  };
+
+  // Initial render
+  els.timerProgress.style.strokeDasharray = TIMER_CIRCUMFERENCE.toFixed(2);
+  applyTheme();
+  renderCategories();
+})();
 </script>
 </body>
 </html>
