@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي الألغاز - Mo-ha v2</title>
+  <style>
+    :root {
+      --emerald: #22c55e;
+      --glass-bg: rgba(16, 40, 35, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.16);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      background: radial-gradient(circle at 20% 10%, #14532d 0%, #061310 55%, #030908 100%);
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 100px;
+    }
+    .app-shell { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 14px; }
+    .glass {
+      background: linear-gradient(145deg, rgba(255,255,255,0.10), var(--glass-bg));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.22);
+      border-radius: 24px;
+    }
+
+    /* شاشة تسجيل الدخول */
+    .login-card { padding: 36px 22px; text-align: center; margin-top: 22vh; }
+    .btn-google {
+      width: 100%; margin-top: 20px; padding: 14px 18px; border-radius: 16px;
+      border: 1px solid rgba(134,239,172,0.45);
+      background: linear-gradient(135deg, rgba(34,197,94,0.9), rgba(16,185,129,0.68));
+      color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+
+    /* الشريط العلوي */
+    .top-bar { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .profile { display: flex; align-items: center; gap: 10px; }
+    .profile img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #4ade80; background: rgba(255,255,255,0.08); }
+    .badges { display: flex; gap: 8px; font-weight: 700; font-size: 14px; }
+    .badge { padding: 6px 10px; border-radius: 999px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.14); }
+
+    /* البطاقة الرئيسية */
+    .hero { padding: 22px 16px; text-align: center; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+    .stat { padding: 12px 8px; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+    .cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: right; margin: 12px 0; }
+    .cat { padding: 10px 12px; border-radius: 14px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.12); font-size: 13px; cursor: pointer; }
+    .cat.active { border-color: #4ade80; background: rgba(34,197,94,0.18); }
+    .diff-row { display: flex; gap: 8px; justify-content: center; margin: 12px 0 16px; }
+    .diff-btn { flex: 1; padding: 9px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.28); color: #fff; cursor: pointer; font-size: 13px; }
+    .diff-btn.active { border-color: #4ade80; background: rgba(34,197,94,0.28); font-weight: 700; }
+    .start-btn {
+      width: 100%; padding: 15px; border-radius: 18px; border: 1px solid rgba(134,239,172,0.55);
+      background: linear-gradient(135deg, rgba(34,197,94,0.92), rgba(16,185,129,0.68));
+      box-shadow: 0 0 24px rgba(34,197,94,0.45);
+      color: #fff; font-size: 17px; font-weight: 800; cursor: pointer;
+    }
+
+    /* الشريط السفلي العائم */
+    .bottom-nav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 402px; padding: 10px 16px;
+      display: flex; justify-content: space-around; border-radius: 26px;
+    }
+    .nav-btn { background: none; border: none; color: #cbd5e1; font-weight: 700; cursor: pointer; }
+    .nav-btn.active { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <!-- شاشة تسجيل الدخول -->
+  <div id="loginScreen" class="app-shell">
+    <div class="glass login-card">
+      <h1 style="margin:0 0 8px;">تحدي الألغاز</h1>
+      <p style="margin:0;opacity:.8;">سجّل دخولك لحفظ تقدمك ونقاطك عبر السحابة</p>
+      <button class="btn-google" onclick="loginWithGoogle()">تسجيل الدخول بحساب Google</button>
+      <div id="authStatus" style="margin-top:12px;font-size:12px;opacity:.75;"></div>
+    </div>
+  </div>
+
+  <!-- واجهة اللعبة الرئيسية -->
+  <div id="appScreen" class="app-shell" style="display:none;">
+    <div class="glass top-bar">
+      <div class="profile">
+        <img id="playerAvatar" src="" alt="صورة اللاعب" />
+        <div>
+          <div id="playerName" style="font-weight:800;">الرايق</div>
+          <div style="font-size:12px;opacity:.8;">المستوى 4</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge">🪙 105</span>
+        <span class="badge">🔥 9</span>
+      </div>
+    </div>
+
+    <div class="glass hero">
+      <h2 style="margin:0;">تحدي الألغاز</h2>
+      <p style="margin:6px 0 0;opacity:.8;font-size:14px;">ابدأ التحدي واجمع النقاط</p>
+
+      <div class="stats">
+        <div class="stat"><div style="font-weight:800;">71%</div><div style="font-size:12px;opacity:.8;">الدقة</div></div>
+        <div class="stat"><div style="font-weight:800;">15</div><div style="font-size:12px;opacity:.8;">إجابات صحيحة</div></div>
+        <div class="stat"><div style="font-weight:800;">9</div><div style="font-size:12px;opacity:.8;">أفضل سلسلة</div></div>
+      </div>
+
+      <div class="cats" id="categories">
+        <div class="cat active">✨ الكل (1,150)</div>
+        <div class="cat">🧩 ألغاز ذكاء (160)</div>
+        <div class="cat">🌍 جغرافيا (150)</div>
+        <div class="cat">🔬 علوم (140)</div>
+        <div class="cat">🏛️ تاريخ (120)</div>
+        <div class="cat">🕌 ثقافة إسلامية (130)</div>
+        <div class="cat">📐 رياضيات (180)</div>
+        <div class="cat">🔒 تكنولوجيا (100 🪙)</div>
+      </div>
+
+      <div class="diff-row">
+        <button class="diff-btn active" onclick="selectDiff(this)">سهل (+10)</button>
+        <button class="diff-btn" onclick="selectDiff(this)">متوسط (+20)</button>
+        <button class="diff-btn" onclick="selectDiff(this)">صعب (+35)</button>
+      </div>
+
+      <button class="start-btn" onclick="alert('جاهز لبدء التحدي!')">▶ ابدأ التحدي الآن</button>
+      <div style="margin-top:10px;font-size:12px;opacity:.75;">إجمالي الأسئلة المتاحة: 1,150+ سؤال متنوع</div>
+    </div>
+
+    <div class="glass bottom-nav">
+      <button class="nav-btn active">الرئيسية</button>
+      <button class="nav-btn" onclick="alert('المتجر قريبًا')">المتجر</button>
+      <button class="nav-btn" onclick="logoutUser()">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <!-- كود Firebase تسجيل الدخول -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDQRCLSeM05_aky6SFRUtdrokGQH2-kWlY",
+      authDomain: "moha-f080a.firebaseapp.com",
+      projectId: "moha-f080a",
+      storageBucket: "moha-f080a.firebasestorage.app",
+      messagingSenderId: "447604236071",
+      appId: "1:447604236071:web:7bc7b15d5dd39d9f589302",
+      measurementId: "G-LF8EX2CHVD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const statusEl = document.getElementById("authStatus");
+
+    window.loginWithGoogle = async () => {
+      try {
+        if (statusEl) statusEl.textContent = "جاري فتح نافذة Google...";
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+          await signInWithRedirect(auth, provider);
+        } else {
+          if (statusEl) statusEl.textContent = "تعذر تسجيل الدخول: " + err.message;
+        }
+      }
+    };
+
+    window.logoutUser = () => signOut(auth);
+
+    window.selectDiff = (btn) => {
+      document.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    };
+
+    document.querySelectorAll(".cat").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".cat").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+      });
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      const loginScreen = document.getElementById("loginScreen");
+      const appScreen = document.getElementById("appScreen");
+      if (user) {
+        loginScreen.style.display = "none";
+        appScreen.
